@@ -32,6 +32,21 @@ export default function StoreProfileForm({ initial }) {
   return (
     <form onSubmit={handleSubmit} className="mb-8 space-y-5">
       <AdminFormSection
+        title="WhatsApp orders"
+        description="Receiving WhatsApp number for all storefront orders. Enter country code + 10-digit number (digits only, e.g. 919876543210)."
+      >
+        <Input
+          label="WhatsApp order number"
+          name="whatsappNumber"
+          type="tel"
+          inputMode="numeric"
+          defaultValue={initial.whatsappNumber}
+          placeholder="9198XXXXXXXX"
+          hint="Digits only with country code (no + or spaces). Falls back to NEXT_PUBLIC_WHATSAPP_NUMBER if blank."
+        />
+      </AdminFormSection>
+
+      <AdminFormSection
         title="Seller contact"
         description="Shown on the contact page. Gateways and Google Merchant Center expect a legal name, a full address, a phone or email, and a grievance officer."
       >

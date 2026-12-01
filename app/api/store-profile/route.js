@@ -6,8 +6,6 @@ import { readStoreProfileRecord, saveStoreProfile } from '@/lib/storeProfile';
 
 export async function GET() {
   try {
-    await requireAdmin();
-    await connectDB();
     return ok(await readStoreProfileRecord());
   } catch (e) {
     if (e.status) return err(e.message, e.status);

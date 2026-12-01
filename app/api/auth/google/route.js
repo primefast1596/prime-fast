@@ -1,3 +1,7 @@
+import { err } from '@/lib/utils';
+
+// TODO: Uncomment if needed later — Firebase Google login disabled (admin-only auth)
+/*
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import { connectDB } from '@/lib/mongodb';
@@ -60,4 +64,9 @@ export async function POST(req) {
     }
     return catchErr(e);
   }
+}
+*/
+
+export async function POST() {
+  return err('Google login is disabled', 403);
 }

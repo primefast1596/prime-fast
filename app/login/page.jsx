@@ -9,6 +9,9 @@ import Button from '@/components/ui/Button';
 import { api } from '@/lib/apiClient';
 import { BRAND } from '@/lib/brand';
 
+// TODO: Uncomment if needed later — GoogleAuthButton / public signup links (admin-only login)
+// import GoogleAuthButton from '@/components/user/GoogleAuthButton';
+
 export default function LoginPage() {
   const router = useRouter();
   const [error, setError] = useState('');

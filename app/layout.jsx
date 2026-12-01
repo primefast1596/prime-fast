@@ -1,6 +1,7 @@
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
 import { getSiteUrl, HOME_DESCRIPTION, HOME_TITLE, isPreviewDeployment } from "@/lib/site";
+import TrackingProvider from "@/components/seo/TrackingProvider";
 
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -68,7 +69,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
-      <body>{children}</body>
+      <body>
+        <TrackingProvider />
+        {children}
+      </body>
     </html>
   );
 }

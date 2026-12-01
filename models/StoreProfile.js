@@ -6,6 +6,7 @@ const StoreProfileSchema = new mongoose.Schema(
     legalName: { type: String, required: true },
     email: { type: String, required: true },
     phone: { type: String, default: '' },
+    whatsappNumber: { type: String, default: '' },
     addressLine1: { type: String, default: '' },
     addressLine2: { type: String, default: '' },
     city: { type: String, default: '' },

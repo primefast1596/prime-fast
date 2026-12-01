@@ -61,6 +61,12 @@ export default async function Footer() {
                 Wishlist
               </Link>
             </li>
+            {/* TODO: Uncomment if needed later — customer Account / Orders footer links
+            <li><Link href="/account">Account</Link></li>
+            <li><Link href="/orders">Orders</Link></li>
+            <li><Link href="/profile">Profile</Link></li>
+            <li><Link href="/login">Login</Link></li>
+            */}
           </ul>
         </div>
         <div>

@@ -24,7 +24,8 @@ export default function ReadyToShipButton({ product }) {
         await addToCart(product.id, 1, product, variant, { quiet: true });
       }
       closeCart();
-      router.push('/checkout');
+      // TODO: Uncomment if needed later — router.push('/checkout')
+      router.push('/cart');
     } catch {
       setPending(false);
     }

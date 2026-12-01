@@ -13,8 +13,8 @@ import { Plus, X } from 'lucide-react';
 import { attributes as defaultAttributes } from '@/lib/dummyData';
 import { api, shapeCategory } from '@/lib/apiClient';
 
-function attributeBySlug(slug) {
-  return defaultAttributes.find((attr) => attr.slug === slug);
+function attributeBySlug(slug, catalog = defaultAttributes) {
+  return catalog.find((attr) => attr.slug === slug);
 }
 
 function combinationKey(options) {
@@ -24,7 +24,7 @@ function combinationKey(options) {
     .join('|');
 }
 
-function savedCombinations(attributes) {
+function savedCombinations(attributes, catalog = defaultAttributes) {
   if (!Array.isArray(attributes)) return [];
   return attributes
     .map((row) => {
@@ -32,7 +32,7 @@ function savedCombinations(attributes) {
         const options = row.options
           .filter((option) => option?.slug && option.value != null)
           .map((option) => ({
-            name: option.name || attributeBySlug(option.slug)?.name || option.slug,
+            name: option.name || attributeBySlug(option.slug, catalog)?.name || option.slug,
             slug: option.slug,
             value: String(option.value),
           }));
@@ -44,7 +44,7 @@ function savedCombinations(attributes) {
           sku: row.sku || '',
           options: [
             {
-              name: row.name || attributeBySlug(row.slug)?.name || row.slug,
+              name: row.name || attributeBySlug(row.slug, catalog)?.name || row.slug,
               slug: row.slug,
               value: String(row.value),
             },
@@ -56,11 +56,11 @@ function savedCombinations(attributes) {
     .filter(Boolean);
 }
 
-function slugsFromCombinations(rows) {
+function slugsFromCombinations(rows, catalog = defaultAttributes) {
   const slugs = [];
   rows.forEach((row) => {
     row.options.forEach((option) => {
-      if (attributeBySlug(option.slug) && !slugs.includes(option.slug)) slugs.push(option.slug);
+      if (attributeBySlug(option.slug, catalog) && !slugs.includes(option.slug)) slugs.push(option.slug);
     });
   });
   return slugs;
@@ -83,21 +83,22 @@ function combinationLabel(options) {
 export default function ProductForm({ initial = {} }) {
   const router = useRouter();
   const [categories, setCategories] = useState([]);
+  const [attributeCatalog, setAttributeCatalog] = useState(defaultAttributes);
   const [imageUrl, setImageUrl] = useState(initial.image || '');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const [combinations, setCombinations] = useState(() => savedCombinations(initial.attributes));
+  const [combinations, setCombinations] = useState(() => savedCombinations(initial.attributes, defaultAttributes));
   const [selectedSlugs, setSelectedSlugs] = useState(() =>
-    slugsFromCombinations(savedCombinations(initial.attributes))
+    slugsFromCombinations(savedCombinations(initial.attributes, defaultAttributes), defaultAttributes)
   );
   const [typeToAdd, setTypeToAdd] = useState(() => {
-    const used = slugsFromCombinations(savedCombinations(initial.attributes));
+    const used = slugsFromCombinations(savedCombinations(initial.attributes, defaultAttributes), defaultAttributes);
     return defaultAttributes.find((attr) => !used.includes(attr.slug))?.slug || '';
   });
   const [draftValues, setDraftValues] = useState(() => {
     const draft = {};
-    slugsFromCombinations(savedCombinations(initial.attributes)).forEach((slug) => {
-      draft[slug] = attributeBySlug(slug)?.values?.[0] || '';
+    slugsFromCombinations(savedCombinations(initial.attributes, defaultAttributes), defaultAttributes).forEach((slug) => {
+      draft[slug] = attributeBySlug(slug, defaultAttributes)?.values?.[0] || '';
     });
     return draft;
   });
@@ -110,24 +111,32 @@ export default function ProductForm({ initial = {} }) {
     api('/api/categories')
       .then((data) => setCategories((data || []).map(shapeCategory)))
       .catch(() => setCategories([]));
-  }, []);
-
-  useEffect(() => {
-    if (!initial.id) return;
-    const rows = savedCombinations(initial.attributes);
-    const slugs = slugsFromCombinations(rows);
-    setCombinations(rows);
-    setSelectedSlugs(slugs);
-    setDraftValues(() => {
-      const draft = {};
-      slugs.forEach((slug) => {
-        draft[slug] = attributeBySlug(slug)?.values?.[0] || '';
-      });
-      return draft;
-    });
-    setTypeToAdd(defaultAttributes.find((attr) => !slugs.includes(attr.slug))?.slug || '');
-    setComboPrice('');
-    setAttrError('');
+    api('/api/attributes')
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const live = data.map((a) => ({
+            id: String(a._id || a.id),
+            name: a.name,
+            slug: a.slug,
+            type: a.type || 'select',
+            values: Array.isArray(a.values) ? a.values : [],
+          }));
+          setAttributeCatalog(live);
+          const rows = savedCombinations(initial.attributes, live);
+          const slugs = slugsFromCombinations(rows, live);
+          if (initial.id) {
+            setCombinations(rows);
+            setSelectedSlugs(slugs);
+            const draft = {};
+            slugs.forEach((slug) => {
+              draft[slug] = attributeBySlug(slug, live)?.values?.[0] || '';
+            });
+            setDraftValues(draft);
+          }
+          setTypeToAdd(live.find((attr) => !slugs.includes(attr.slug))?.slug || '');
+        }
+      })
+      .catch(() => {});
   }, [initial.id, initial.attributes]);
 
   async function uploadImage(event) {
@@ -139,18 +148,18 @@ export default function ProductForm({ initial = {} }) {
     setImageUrl(uploaded.url);
   }
 
-  const availableTypes = defaultAttributes.filter((attr) => !selectedSlugs.includes(attr.slug));
+  const availableTypes = attributeCatalog.filter((attr) => !selectedSlugs.includes(attr.slug));
   const incomplete = combinations.some((row) =>
     selectedSlugs.some((slug) => !row.options.some((option) => option.slug === slug))
   );
 
   const addAttributeType = () => {
     if (!typeToAdd || selectedSlugs.includes(typeToAdd)) return;
-    const attr = attributeBySlug(typeToAdd);
+    const attr = attributeBySlug(typeToAdd, attributeCatalog);
     const nextSlugs = [...selectedSlugs, typeToAdd];
     setSelectedSlugs(nextSlugs);
     setDraftValues((prev) => ({ ...prev, [typeToAdd]: attr?.values?.[0] || '' }));
-    setTypeToAdd(defaultAttributes.find((item) => !nextSlugs.includes(item.slug))?.slug || '');
+    setTypeToAdd(attributeCatalog.find((item) => !nextSlugs.includes(item.slug))?.slug || '');
     setAttrError('');
   };
 
@@ -186,7 +195,7 @@ export default function ProductForm({ initial = {} }) {
       return;
     }
     const options = selectedSlugs.map((slug) => {
-      const attr = attributeBySlug(slug);
+      const attr = attributeBySlug(slug, attributeCatalog);
       return {
         name: attr?.name || slug,
         slug,
@@ -355,7 +364,7 @@ export default function ProductForm({ initial = {} }) {
         ) : (
           <div className="flex flex-wrap gap-2">
             {selectedSlugs.map((slug) => {
-              const attr = attributeBySlug(slug);
+              const attr = attributeBySlug(slug, attributeCatalog);
               return (
                 <span key={slug} className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-sm text-neutral-800">
                   {attr?.name || slug}
@@ -372,7 +381,7 @@ export default function ProductForm({ initial = {} }) {
           <div className="space-y-4 rounded-xl border border-black/8 bg-neutral-50/70 p-4">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {selectedSlugs.map((slug) => {
-                const attr = attributeBySlug(slug);
+                const attr = attributeBySlug(slug, attributeCatalog);
                 return (
                   <Select
                     key={slug}

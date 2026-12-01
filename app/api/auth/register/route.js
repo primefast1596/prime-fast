@@ -1,3 +1,7 @@
+import { err } from '@/lib/utils';
+
+// TODO: Uncomment if needed later — public customer registration disabled (admin-only auth)
+/*
 import bcrypt from 'bcryptjs';
 import { connectDB } from '@/lib/mongodb';
 import User from '@/models/User';
@@ -35,4 +39,9 @@ export async function POST(req) {
   } catch (e) {
     return catchErr(e);
   }
+}
+*/
+
+export async function POST() {
+  return err('Registration is disabled', 403);
 }

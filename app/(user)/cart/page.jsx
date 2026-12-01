@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { priceQuote } from '@/lib/pricing';
 import CartItem from '@/components/user/CartItem';
+import WhatsAppOrderModal from '@/components/user/WhatsAppOrderModal';
 import { useCatalog } from '@/components/user/CatalogProvider';
 import Link from 'next/link';
 import {
@@ -11,13 +12,16 @@ import {
   Shield,
   RefreshCw,
   ArrowRight,
-  Lock,
+  // TODO: Uncomment if needed later — Lock used by Razorpay checkout CTA
+  // Lock,
   ArrowLeft,
   Check,
+  MessageCircle,
 } from 'lucide-react';
 
 export default function CartPage() {
-  const { cartItems: items, updateQty, removeFromCart, clearCart, user } = useCatalog();
+  const { cartItems: items, updateQty, removeFromCart, clearCart } = useCatalog();
+  const [waModalOpen, setWaModalOpen] = useState(false);
 
   const remove = (id) => removeFromCart(id);
   const changeQty = (id, qty) => updateQty(id, qty);
@@ -57,15 +61,17 @@ export default function CartPage() {
           <h1 className="text-3xl font-medium tracking-tight text-neutral-950 md:text-[2.75rem] md:leading-none">
             Shopping Cart
           </h1>
+          {/* TODO: Uncomment if needed later — customer login prompt
           {!user && items.length > 0 ? (
             <p className="mt-3 text-sm text-neutral-500">
               Saved on this device.{' '}
-            <Link href="/account?next=/cart" className="underline">
-              Login
-            </Link>{' '}
-            to keep this bag.
+              <Link href="/account?next=/cart" className="underline">
+                Login
+              </Link>{' '}
+              to keep this bag.
             </p>
           ) : null}
+          */}
           <p className="mt-3 text-sm text-neutral-500">
             {itemCount > 0
               ? `${itemCount} ${itemCount === 1 ? 'piece' : 'pieces'} ready for checkout`
@@ -268,6 +274,7 @@ export default function CartPage() {
                   </p>
                 </div>
 
+                {/* TODO: Uncomment if needed later — Razorpay checkout CTA
                 <Link
                   href="/checkout"
                   className="group flex w-full items-center justify-center gap-2 rounded-full bg-neutral-950 py-4 text-sm font-medium tracking-wide text-white transition hover:bg-neutral-800"
@@ -281,12 +288,41 @@ export default function CartPage() {
                   <Lock className="h-3 w-3" />
                   Secure checkout · 256-bit SSL
                 </p>
+                */}
+                <button
+                  type="button"
+                  onClick={() => setWaModalOpen(true)}
+                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-4 text-sm font-semibold tracking-wide text-white transition hover:bg-[#1ebe5d]"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={2} />
+                  Order on WhatsApp
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+                <p className="mt-3 text-center text-[11px] text-neutral-400">
+                  Confirm your order &amp; delivery directly on WhatsApp
+                </p>
               </div>
             </div>
 
           </aside>
         </div>
       )}
+
+      <WhatsAppOrderModal
+        isOpen={waModalOpen}
+        onClose={() => setWaModalOpen(false)}
+        items={items.map((item) => ({
+          productId: item.id,
+          name: item.name,
+          variant: (item.options || []).map((opt) => `${opt.name}: ${opt.value}`).join(', '),
+          sku: item.sku || '',
+          qty: item.qty,
+          price: item.price,
+          slug: item.slug || item.id,
+        }))}
+        totalAmount={total}
+        source="cart"
+      />
     </div>
   );
 }

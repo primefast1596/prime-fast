@@ -7,24 +7,36 @@ import { api, shapeOrder } from '@/lib/apiClient';
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     api('/api/orders')
-      .then((data) =>
-        setOrders(
-          (data || []).map((order) => {
-            const shaped = shapeOrder(order);
-            return { ...shaped, items: shaped.itemCount };
-          })
-        )
-      )
-      .catch(() => setOrders([]));
+      .then((data) => setOrders((data || []).map(shapeOrder)))
+      .catch((err) => setError(err.message));
   }, []);
+
+  async function handleStatusChange(id, status) {
+    setError('');
+    try {
+      const updated = await api(`/api/orders/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      });
+      const shaped = shapeOrder(updated);
+      setOrders((prev) => prev.map((o) => (o.id === id ? shaped : o)));
+    } catch (err) {
+      setError(err.message);
+    }
+  }
 
   return (
     <div>
-      <AdminPageHeader title="Orders" description="Track and fulfill customer orders." />
-      <OrderTable orders={orders} />
+      <AdminPageHeader
+        title="Orders"
+        description="Track WhatsApp order leads, follow up on WhatsApp, and update fulfillment status."
+      />
+      {error ? <p className="mb-4 text-sm text-red-600">{error}</p> : null}
+      <OrderTable orders={orders} onStatusChange={handleStatusChange} />
     </div>
   );
 }

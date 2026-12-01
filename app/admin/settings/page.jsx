@@ -1,27 +1,41 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Input from '@/components/ui/Input';
-import Select from '@/components/ui/Select';
-import Button from '@/components/ui/Button';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import AdminFormSection from '@/components/admin/AdminFormSection';
+import StoreProfileForm from '@/components/admin/StoreProfileForm';
+import { api } from '@/lib/apiClient';
 
 export default function AdminSettings() {
+  const [profile, setProfile] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    api('/api/store-profile')
+      .then((data) => setProfile(data))
+      .catch((err) => setError(err.message));
+  }, []);
+
   return (
     <div>
       <AdminPageHeader
         title="Settings"
-        description="Store identity and checkout defaults."
+        description="WhatsApp order receiving number, seller contact, and store defaults."
       />
 
-      <form
-        onSubmit={(e) => e.preventDefault()}
-        className="space-y-5"
-      >
+      {error ? <p className="mb-4 text-sm text-red-600">{error}</p> : null}
+
+      {profile ? (
+        <StoreProfileForm initial={profile} />
+      ) : error ? null : (
+        <p className="mb-6 text-sm text-neutral-500">Loading store settings…</p>
+      )}
+
+      <div className="space-y-5">
         <AdminFormSection
-          title="Seller and policies"
-          description="Contact details, the grievance officer, and the shipping, returns, privacy, and terms pages."
+          title="Policies"
+          description="Shipping, returns, privacy, and terms pages."
         >
           <Link href="/admin/policies" className="text-sm font-medium text-neutral-950 underline">
             Edit policies
@@ -30,37 +44,13 @@ export default function AdminSettings() {
 
         <AdminFormSection
           title="Footer"
-          description="Help and social links. Admins can change the text and paste a page or profile URL."
+          description="Help and social links shown in the storefront footer."
         >
           <Link href="/admin/footer" className="text-sm font-medium text-neutral-950 underline">
             Edit footer links
           </Link>
         </AdminFormSection>
-
-        <AdminFormSection
-          title="Commerce"
-          description="Currency and tax defaults for order totals."
-        >
-          <div className="grid gap-4 md:grid-cols-2">
-            <Select
-              label="Currency"
-              defaultValue="INR"
-              options={[
-                { value: 'INR', label: 'INR — Indian Rupee' },
-                { value: 'USD', label: 'USD — US Dollar' },
-              ]}
-            />
-            <Input label="Tax rate (%)" type="number" defaultValue="0" min="0" />
-          </div>
-        </AdminFormSection>
-
-        <div className="flex flex-wrap items-center gap-3 border-t border-black/6 pt-5">
-          <Button type="submit">Save settings</Button>
-          <Button type="button" variant="outline">
-            Reset
-          </Button>
-        </div>
-      </form>
+      </div>
     </div>
   );
 }

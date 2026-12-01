@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Heart, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Heart, MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useCatalog } from '@/components/user/CatalogProvider';
 import { productPath } from '@/lib/storePath';
 import LineOptions from '@/components/user/LineOptions';
+import WhatsAppOrderModal from '@/components/user/WhatsAppOrderModal';
 import { lockBodyScroll } from '@/lib/scrollLock';
 import RemoteImg from '@/components/ui/RemoteImg';
 
@@ -24,6 +25,8 @@ export default function CartDrawer() {
     toggleWishlist,
     isWishlisted,
   } = useCatalog();
+
+  const [waModalOpen, setWaModalOpen] = useState(false);
 
   useEffect(() => {
     if (!cartOpen) return undefined;
@@ -179,7 +182,8 @@ export default function CartDrawer() {
               <span className="text-neutral-500">Subtotal</span>
               <span className="text-lg font-semibold text-neutral-950">{money(subtotal)}</span>
             </div>
-            <p className="mt-1 text-xs text-neutral-400">Shipping is calculated at checkout.</p>
+            <p className="mt-1 text-xs text-neutral-400">Review your bag to continue.</p>
+            {/* TODO: Uncomment if needed later — Razorpay checkout CTA
             <Link
               href="/checkout"
               onClick={closeCart}
@@ -187,16 +191,44 @@ export default function CartDrawer() {
             >
               Checkout
             </Link>
+            */}
+            <button
+              type="button"
+              onClick={() => {
+                closeCart();
+                setWaModalOpen(true);
+              }}
+              className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-semibold text-white transition hover:bg-[#1ebe5d]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Order on WhatsApp
+            </button>
             <Link
               href="/cart"
               onClick={closeCart}
-              className="mt-2 flex h-11 items-center justify-center rounded-full text-sm font-medium text-neutral-800 transition hover:bg-[#F8FAFC]"
+              className="mt-2.5 flex h-10 items-center justify-center rounded-full border border-neutral-200 text-xs font-medium text-neutral-700 transition hover:bg-neutral-50"
             >
               View full bag
             </Link>
           </div>
         ) : null}
       </aside>
+
+      <WhatsAppOrderModal
+        isOpen={waModalOpen}
+        onClose={() => setWaModalOpen(false)}
+        items={cartItems.map((item) => ({
+          productId: item.id,
+          name: item.name,
+          variant: (item.options || []).map((opt) => `${opt.name}: ${opt.value}`).join(', '),
+          sku: item.sku || '',
+          qty: item.qty,
+          price: item.price,
+          slug: item.slug || item.id,
+        }))}
+        totalAmount={subtotal}
+        source="cart"
+      />
     </div>
   );
 }

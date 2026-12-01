@@ -188,6 +188,16 @@ export function CatalogProvider({ children }) {
       throw error;
     }
 
+    if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+      window.fbq('track', 'AddToCart', {
+        content_ids: [id],
+        content_name: snapshot?.name || '',
+        content_type: 'product',
+        value: Number(snapshot?.price || 0) * amount,
+        currency: 'INR',
+      });
+    }
+
     if (behavior.quiet) return;
     if (wasEmpty) setCartOpen(true);
     else showAddedNotice(snapshot);

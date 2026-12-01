@@ -13,15 +13,18 @@ import {
   Menu,
   Search,
   ShoppingBag,
-  User,
+  // TODO: Uncomment if needed later — customer account menu
+  // User,
   X,
 } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
-import { api } from '@/lib/apiClient';
+// TODO: Uncomment if needed later — customer logout / Google auth
+// import { api } from '@/lib/apiClient';
 import { useCatalog } from '@/components/user/CatalogProvider';
 import CartAddedNotice from '@/components/user/CartAddedNotice';
 import { lockBodyScroll } from '@/lib/scrollLock';
-import GoogleAuthButton from '@/components/user/GoogleAuthButton';
+// TODO: Uncomment if needed later — GoogleAuthButton for customer login
+// import GoogleAuthButton from '@/components/user/GoogleAuthButton';
 
 function CategoryTile({ category, active, onActivate }) {
   return (
@@ -82,15 +85,19 @@ function BrandLockup({ priority = false }) {
 }
 
 export default function Navbar() {
-  const { categories, products, cartCount, wishlistIds, user, authReady, refreshSession, openCart } =
-    useCatalog();
+  const { categories, products, cartCount, wishlistIds, openCart } = useCatalog();
+  // TODO: Uncomment if needed later — customer session in navbar
+  // const { categories, products, cartCount, wishlistIds, user, authReady, refreshSession, openCart } =
+  //   useCatalog();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(false);
+  // TODO: Uncomment if needed later — customer account dropdown
+  // const [accountOpen, setAccountOpen] = useState(false);
   const [activeCategoryId, setActiveCategoryId] = useState(null);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const searchRef = useRef(null);
-  const accountRef = useRef(null);
+  // TODO: Uncomment if needed later — accountRef for account dropdown
+  // const accountRef = useRef(null);
   const categoriesCloseTimer = useRef(null);
 
   const previewCategory =
@@ -115,6 +122,21 @@ export default function Navbar() {
   }, [searchOpen]);
 
   useEffect(() => {
+    if (!categoriesOpen) return undefined;
+    function onKeyDown(event) {
+      if (event.key === 'Escape') {
+        setCategoriesOpen(false);
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [categoriesOpen]);
+
+  // TODO: Uncomment if needed later — account dropdown outside-click handler
+  /*
+  useEffect(() => {
     if (!accountOpen && !categoriesOpen) return undefined;
     function onPointerDown(event) {
       if (!accountRef.current?.contains(event.target)) setAccountOpen(false);
@@ -132,6 +154,7 @@ export default function Navbar() {
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [accountOpen, categoriesOpen]);
+  */
 
   useEffect(() => {
     return () => {
@@ -217,6 +240,7 @@ export default function Navbar() {
               ) : null}
             </Link>
 
+            {/* TODO: Uncomment if needed later — customer Account / Login / Profile / Orders menu
             <div className="relative" ref={accountRef}>
               <button
                 type="button"
@@ -231,7 +255,6 @@ export default function Navbar() {
                   <User className="h-[18px] w-[18px]" />
                 )}
               </button>
-
               {accountOpen ? (
                 <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-[min(18rem,calc(100vw-1.5rem))] rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_16px_40px_rgba(22,19,17,0.12)]">
                   {!authReady ? (
@@ -241,50 +264,23 @@ export default function Navbar() {
                       <p className="truncate text-sm font-medium text-neutral-950">{user.name}</p>
                       <p className="truncate text-xs text-neutral-500">{user.email}</p>
                       <div className="mt-3 grid gap-1">
-                        <Link
-                          href="/profile"
-                          onClick={() => setAccountOpen(false)}
-                          className="rounded-xl px-3 py-2 text-sm text-neutral-800 transition hover:bg-[#F8FAFC]"
-                        >
-                          Profile
-                        </Link>
-                        <Link
-                          href="/orders"
-                          onClick={() => setAccountOpen(false)}
-                          className="rounded-xl px-3 py-2 text-sm text-neutral-800 transition hover:bg-[#F8FAFC]"
-                        >
-                          Orders
-                        </Link>
-                        <button
-                          type="button"
-                          className="rounded-xl px-3 py-2 text-left text-sm text-neutral-800 transition hover:bg-[#F8FAFC]"
-                          onClick={async () => {
-                            await api('/api/auth/logout', { method: 'POST' });
-                            await refreshSession();
-                            setAccountOpen(false);
-                          }}
-                        >
-                          Logout
-                        </button>
+                        <Link href="/profile" onClick={() => setAccountOpen(false)} className="rounded-xl px-3 py-2 text-sm text-neutral-800 transition hover:bg-[#F8FAFC]">Profile</Link>
+                        <Link href="/orders" onClick={() => setAccountOpen(false)} className="rounded-xl px-3 py-2 text-sm text-neutral-800 transition hover:bg-[#F8FAFC]">Orders</Link>
+                        <button type="button" className="rounded-xl px-3 py-2 text-left text-sm text-neutral-800 transition hover:bg-[#F8FAFC]" onClick={async () => { await api('/api/auth/logout', { method: 'POST' }); await refreshSession(); setAccountOpen(false); }}>Logout</button>
                       </div>
                     </div>
                   ) : (
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
-                        Account
-                      </p>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500">Account</p>
                       <p className="mt-1 text-sm font-medium text-neutral-950">Login or sign up</p>
-                      <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-                        Continue with Google. A new account is created the first time you sign in.
-                      </p>
-                      <div className="mt-3">
-                        <GoogleAuthButton onSuccess={() => setAccountOpen(false)} />
-                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-neutral-500">Continue with Google. A new account is created the first time you sign in.</p>
+                      <div className="mt-3"><GoogleAuthButton onSuccess={() => setAccountOpen(false)} /></div>
                     </div>
                   )}
                 </div>
               ) : null}
             </div>
+            */}
 
             <div className="relative">
               <button
@@ -524,7 +520,7 @@ export default function Navbar() {
                 { href: '/products', label: 'Shop all' },
                 { href: '/categories', label: 'Categories' },
                 { href: '/wishlist', label: wishlistIds.length ? `Wishlist (${wishlistIds.length})` : 'Wishlist' },
-                { href: '/orders', label: 'Orders' },
+                // TODO: Uncomment if needed later — { href: '/orders', label: 'Orders' },
               ].map((item) => (
                 <Link
                   key={item.href}
@@ -576,20 +572,14 @@ export default function Navbar() {
             </div>
           </div>
 
+          {/* TODO: Uncomment if needed later — mobile Login / Profile / GoogleAuthButton footer
           <div className="border-t border-black/[0.06] bg-white px-4 py-4">
             {user ? (
-              <Link
-                href="/profile"
-                tabIndex={menuOpen ? 0 : -1}
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-3"
-              >
+              <Link href="/profile" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className="flex items-center gap-3">
                 {user.avatar ? (
                   <img src={user.avatar} alt="" className="h-10 w-10 rounded-full object-cover" />
                 ) : (
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8FAFC] text-neutral-800">
-                    <User className="h-4 w-4" />
-                  </span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F8FAFC] text-neutral-800"><User className="h-4 w-4" /></span>
                 )}
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-medium text-neutral-950">{user.name}</span>
@@ -599,12 +589,11 @@ export default function Navbar() {
             ) : (
               <div>
                 <p className="text-sm font-medium text-neutral-950">Login or sign up</p>
-                <div className="mt-3">
-                  <GoogleAuthButton onSuccess={() => setMenuOpen(false)} />
-                </div>
+                <div className="mt-3"><GoogleAuthButton onSuccess={() => setMenuOpen(false)} /></div>
               </div>
             )}
           </div>
+          */}
         </nav>
       </div>
     </header>

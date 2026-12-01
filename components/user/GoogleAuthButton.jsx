@@ -1,5 +1,6 @@
 'use client';
 
+// TODO: Uncomment if needed later — Firebase Google customer login (currently unused on storefront)
 import { useState } from 'react';
 import { api } from '@/lib/apiClient';
 import { signInWithGoogle } from '@/lib/firebaseClient';

@@ -9,6 +9,7 @@ import { useCatalog } from '@/components/user/CatalogProvider';
 import ProductCard from '@/components/user/ProductCard';
 import ProductImage from '@/components/user/ProductImage';
 import Breadcrumbs from '@/components/user/Breadcrumbs';
+import WhatsAppOrderModal from '@/components/user/WhatsAppOrderModal';
 import { productAlt, productCrumbs } from '@/lib/storePath';
 import { shareProduct } from '@/lib/shareProduct';
 import { lockBodyScroll } from '@/lib/scrollLock';
@@ -32,6 +33,7 @@ import {
   BadgeCheck,
   PenLine,
   X,
+  MessageCircle,
 } from 'lucide-react';
 
 const SPEC_GUIDE = [
@@ -141,6 +143,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
   }
   const selection = picked || selectionOf(product.attributes?.[0]);
   const [specGuideOpen, setSpecGuideOpen] = useState(false);
+  const [waModalOpen, setWaModalOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState('description');
   const [copied, setCopied] = useState(false);
@@ -178,6 +181,18 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
   const stockPercent = Math.min(100, (stockLeft / 50) * 100);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && typeof window.fbq === 'function' && product?.id) {
+      window.fbq('track', 'ViewContent', {
+        content_ids: [String(product.id)],
+        content_name: product.name || '',
+        content_type: 'product',
+        value: Number(activePrice || 0),
+        currency: 'INR',
+      });
+    }
+  }, [product?.id, product?.name, activePrice]);
+
+  useEffect(() => {
     if (!specGuideOpen) return undefined;
     const unlock = lockBodyScroll();
     function onKey(event) {
@@ -213,7 +228,8 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
       });
       if (goCheckout) {
         closeCart();
-        router.push('/checkout');
+        // TODO: Uncomment if needed later — router.push('/checkout')
+        router.push('/cart');
       }
     } catch (error) {
       setCartError(error.message === 'Unauthorized' ? 'Please login to add items.' : error.message);
@@ -478,40 +494,56 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
             </div>
           </div>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <div className="flex h-12 items-center bg-[#f6f1ea] ring-1 ring-black/5">
-              <button
-                type="button"
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="flex h-full w-11 items-center justify-center text-neutral-600 transition hover:bg-black/5"
-                aria-label="Decrease quantity"
-              >
-                <Minus className="h-3.5 w-3.5" />
-              </button>
-              <span className="w-10 text-center text-sm font-medium tabular-nums text-neutral-950">
-                {quantity}
-              </span>
-              <button
-                type="button"
-                onClick={() => setQuantity(quantity + 1)}
-                className="flex h-full w-11 items-center justify-center text-neutral-600 transition hover:bg-black/5"
-                aria-label="Increase quantity"
-              >
-                <Plus className="h-3.5 w-3.5" />
-              </button>
+          <div className="mt-7 flex flex-col gap-3">
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#52525B]">Quantity</span>
+              <div className="flex h-11 items-center bg-[#f6f1ea] ring-1 ring-black/5">
+                <button
+                  type="button"
+                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  className="flex h-full w-10 items-center justify-center text-neutral-600 transition hover:bg-black/5"
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <span className="w-10 text-center text-sm font-medium tabular-nums text-neutral-950">
+                  {quantity}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity(quantity + 1)}
+                  className="flex h-full w-10 items-center justify-center text-neutral-600 transition hover:bg-black/5"
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
 
-            <Button
-              className="group h-12 flex-1 gap-2 rounded-none bg-[#4D9E18] text-sm font-medium tracking-wide hover:bg-[#76C82A]"
-              onClick={() => addItem(false)}
-              disabled={!inStock}
-            >
-              <ShoppingCart className="h-4 w-4 transition-transform group-hover:scale-105" />
-              {inStock ? 'Add to Cart' : 'Out of stock'}
-            </Button>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Button
+                className="group h-12 w-full gap-2 rounded-none bg-[#4D9E18] text-sm font-medium tracking-wide hover:bg-[#76C82A]"
+                onClick={() => addItem(false)}
+                disabled={!inStock}
+              >
+                <ShoppingCart className="h-4 w-4 transition-transform group-hover:scale-105" />
+                {inStock ? 'Add to Cart' : 'Out of stock'}
+              </Button>
+
+              <button
+                type="button"
+                onClick={() => setWaModalOpen(true)}
+                className="flex h-12 w-full items-center justify-center gap-2 bg-[#25D366] px-4 text-sm font-semibold tracking-wide text-white transition hover:bg-[#1ebe5d] disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={!inStock}
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" />
+                {inStock ? 'Order on WhatsApp' : 'Out of stock'}
+              </button>
+            </div>
           </div>
           {cartError ? <p className="mt-2 text-sm text-red-600">{cartError}</p> : null}
 
+          {/* TODO: Uncomment if needed later — direct checkout button
           <button
             type="button"
             onClick={() => addItem(true)}
@@ -520,6 +552,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
           >
             {inStock ? 'Buy Now — Instant Checkout' : 'Out of stock'}
           </button>
+          */}
 
           <ul className="mt-8 grid grid-cols-2 gap-px overflow-hidden bg-neutral-200/80 sm:grid-cols-3 [&>li:last-child]:col-span-2 sm:[&>li:last-child]:col-span-1">
             {[
@@ -1007,11 +1040,39 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
           <Heart className={`h-5 w-5 ${wishlisted ? 'fill-current' : ''}`} />
         </button>
 
-        <Button className="h-12 min-w-0 flex-1 gap-2 px-3 text-sm" onClick={() => addItem(false)} disabled={!inStock}>
+        <Button className="h-12 min-w-0 flex-1 gap-1.5 px-3 text-xs sm:text-sm" onClick={() => addItem(false)} disabled={!inStock}>
           <ShoppingCart className="h-4 w-4 shrink-0" />
-          <span className="truncate">{inStock ? `Add · ₹${activePrice.toLocaleString('en-IN')}` : 'Out of stock'}</span>
+          <span className="truncate">{inStock ? 'Add to Cart' : 'Out of stock'}</span>
         </Button>
+
+        <button
+          type="button"
+          onClick={() => setWaModalOpen(true)}
+          disabled={!inStock}
+          className="flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-3 text-xs font-semibold text-white transition hover:bg-[#1ebe5d] disabled:opacity-50 sm:text-sm"
+        >
+          <MessageCircle className="h-4 w-4 shrink-0" />
+          <span className="truncate">WhatsApp</span>
+        </button>
       </div>
+
+      <WhatsAppOrderModal
+        isOpen={waModalOpen}
+        onClose={() => setWaModalOpen(false)}
+        items={[
+          {
+            productId: product.id,
+            name: product.name,
+            variant: lineOptions.map((opt) => `${opt.name}: ${opt.value}`).join(', '),
+            sku: displaySku,
+            qty: quantity,
+            price: activePrice,
+            slug: product.slug || product.id,
+          },
+        ]}
+        totalAmount={activePrice * quantity}
+        source="product_page"
+      />
 
       {specGuideOpen
         ? createPortal(<SpecGuideDialog onClose={() => setSpecGuideOpen(false)} />, document.body)
