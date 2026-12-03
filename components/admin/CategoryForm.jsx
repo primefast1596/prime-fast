@@ -9,6 +9,7 @@ import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import SeoFields from './SeoFields';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 export default function CategoryForm({ initial = {} }) {
   const router = useRouter();
@@ -42,14 +43,17 @@ export default function CategoryForm({ initial = {} }) {
       image: imageUrl,
     };
     try {
-      if (initial.id) {
+      const isUpdate = Boolean(initial.id);
+      if (isUpdate) {
         await api(`/api/categories/${initial.id}`, { method: 'PUT', body: JSON.stringify(payload) });
       } else {
         await api('/api/categories', { method: 'POST', body: JSON.stringify(payload) });
       }
+      notifySaved(isUpdate, 'Category');
       router.push('/admin/categories');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);

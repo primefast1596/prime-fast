@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import ArticleTable from '@/components/admin/ArticleTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 function shape(article) {
   return { ...article, id: String(article._id || article.id) };
@@ -34,8 +35,14 @@ export default function AdminArticles() {
       <ArticleTable
         articles={articles}
         onDelete={async (id) => {
-          await api(`/api/articles/${id}`, { method: 'DELETE' });
-          load();
+          try {
+            await api(`/api/articles/${id}`, { method: 'DELETE' });
+            notifyDeleted('Article');
+            load();
+          } catch (err) {
+            notifyError(err.message);
+            setError(err.message);
+          }
         }}
       />
     </div>

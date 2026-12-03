@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import BannerTable from '@/components/admin/BannerTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 function shape(banner) {
   return { ...banner, id: String(banner._id || banner.id) };
@@ -34,8 +35,14 @@ export default function AdminBanners() {
       <BannerTable
         banners={banners}
         onDelete={async (id) => {
-          await api(`/api/banners/${id}`, { method: 'DELETE' });
-          load();
+          try {
+            await api(`/api/banners/${id}`, { method: 'DELETE' });
+            notifyDeleted('Banner');
+            load();
+          } catch (err) {
+            notifyError(err.message);
+            setError(err.message);
+          }
         }}
       />
     </div>

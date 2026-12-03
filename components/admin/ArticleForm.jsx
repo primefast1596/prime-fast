@@ -8,6 +8,7 @@ import Textarea from '../ui/Textarea';
 import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 function linksToText(links = []) {
   return links.map((link) => `${link.label} | ${link.href}`).join('\n');
@@ -48,7 +49,8 @@ export default function ArticleForm({ initial = {} }) {
       published,
     };
     try {
-      if (initial._id || initial.id) {
+      const isUpdate = Boolean(initial._id || initial.id);
+      if (isUpdate) {
         await api(`/api/articles/${initial._id || initial.id}`, {
           method: 'PUT',
           body: JSON.stringify(payload),
@@ -56,9 +58,11 @@ export default function ArticleForm({ initial = {} }) {
       } else {
         await api('/api/articles', { method: 'POST', body: JSON.stringify(payload) });
       }
+      notifySaved(isUpdate, 'Article');
       router.push('/admin/articles');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);

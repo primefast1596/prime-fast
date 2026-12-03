@@ -12,6 +12,7 @@ import SeoFields from './SeoFields';
 import { Plus, X } from 'lucide-react';
 import { attributes as defaultAttributes } from '@/lib/dummyData';
 import { api, shapeCategory } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 function attributeBySlug(slug, catalog = defaultAttributes) {
   return catalog.find((attr) => attr.slug === slug);
@@ -247,14 +248,17 @@ export default function ProductForm({ initial = {} }) {
       ...(original ? { originalPrice: Number(original) } : {}),
     };
     try {
-      if (initial.id) {
+      const isUpdate = Boolean(initial.id);
+      if (isUpdate) {
         await api(`/api/products/${initial.id}`, { method: 'PUT', body: JSON.stringify(payload) });
       } else {
         await api('/api/products', { method: 'POST', body: JSON.stringify(payload) });
       }
+      notifySaved(isUpdate, 'Product');
       router.push('/admin/products');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);

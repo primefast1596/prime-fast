@@ -9,6 +9,7 @@ import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import { Plus, X } from 'lucide-react';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 function toSlug(value) {
   return String(value || '')
@@ -50,7 +51,8 @@ export default function AttributeForm({ initial = {} }) {
       values: values.filter(Boolean),
     };
     try {
-      if (initial.id) {
+      const isUpdate = Boolean(initial.id);
+      if (isUpdate) {
         await api(`/api/attributes/${initial.id}`, {
           method: 'PUT',
           body: JSON.stringify(payload),
@@ -61,9 +63,11 @@ export default function AttributeForm({ initial = {} }) {
           body: JSON.stringify(payload),
         });
       }
+      notifySaved(isUpdate, 'Attribute');
       router.push('/admin/attributes');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);

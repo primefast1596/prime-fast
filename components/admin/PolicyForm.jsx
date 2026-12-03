@@ -8,6 +8,7 @@ import Textarea from '../ui/Textarea';
 import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 import { policyPath } from '@/lib/policyInput';
 
 export default function PolicyForm({ initial = {} }) {
@@ -31,14 +32,17 @@ export default function PolicyForm({ initial = {} }) {
       published: system ? true : published,
     };
     try {
-      if (id) {
+      const isUpdate = Boolean(id);
+      if (isUpdate) {
         await api(`/api/policies/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
       } else {
         await api('/api/policies', { method: 'POST', body: JSON.stringify(payload) });
       }
+      notifySaved(isUpdate, 'Policy');
       router.push('/admin/policies');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);

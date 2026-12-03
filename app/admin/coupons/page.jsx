@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import CouponTable from '@/components/admin/CouponTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 function shapeCoupon(coupon) {
   return { ...coupon, id: String(coupon._id || coupon.id) };
@@ -34,8 +35,14 @@ export default function AdminCoupons() {
       <CouponTable
         coupons={coupons}
         onDelete={async (id) => {
-          await api(`/api/coupons/${id}`, { method: 'DELETE' });
-          load();
+          try {
+            await api(`/api/coupons/${id}`, { method: 'DELETE' });
+            notifyDeleted('Coupon');
+            load();
+          } catch (err) {
+            notifyError(err.message);
+            setError(err.message);
+          }
         }}
       />
     </div>

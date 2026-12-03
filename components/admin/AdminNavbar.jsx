@@ -12,6 +12,7 @@ const titles = {
   '/admin/attributes': 'Attributes',
   '/admin/attributes/create': 'Add Attribute',
   '/admin/orders': 'Orders',
+  '/admin/customers': 'Customers',
   '/admin/users': 'Users',
   '/admin/settings': 'Settings',
 };
@@ -47,11 +48,11 @@ export default function AdminNavbar({ onMenu }) {
       </div>
       <div className="flex items-center gap-3">
         <div className="hidden text-right sm:block">
-          <p className="text-sm font-medium text-neutral-900">Admin User</p>
-          <p className="text-xs text-neutral-500">admin@sudhaga.com</p>
+          <p className="text-sm font-medium text-neutral-900">Prime Fast EV Admin</p>
+          <p className="text-xs text-neutral-500">infoprimefast@gmail.com</p>
         </div>
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950 text-sm font-semibold text-white">
-          A
+          P
         </div>
       </div>
     </header>

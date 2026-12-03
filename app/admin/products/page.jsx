@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import ProductTable from '@/components/admin/ProductTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api, shapeProduct } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 export default function AdminProducts() {
   const [products, setProducts] = useState([]);
@@ -30,8 +31,14 @@ export default function AdminProducts() {
       <ProductTable
         products={products}
         onDelete={async (id) => {
-          await api(`/api/products/${id}`, { method: 'DELETE' });
-          load();
+          try {
+            await api(`/api/products/${id}`, { method: 'DELETE' });
+            notifyDeleted('Product');
+            load();
+          } catch (err) {
+            notifyError(err.message);
+            setError(err.message);
+          }
         }}
       />
     </div>

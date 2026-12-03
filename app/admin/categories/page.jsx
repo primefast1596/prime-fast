@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import CategoryTable from '@/components/admin/CategoryTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api, shapeCategory } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 export default function AdminCategories() {
   const [categories, setCategories] = useState([]);
@@ -30,8 +31,14 @@ export default function AdminCategories() {
       <CategoryTable
         categories={categories}
         onDelete={async (id) => {
-          await api(`/api/categories/${id}`, { method: 'DELETE' });
-          load();
+          try {
+            await api(`/api/categories/${id}`, { method: 'DELETE' });
+            notifyDeleted('Category');
+            load();
+          } catch (err) {
+            notifyError(err.message);
+            setError(err.message);
+          }
         }}
       />
     </div>

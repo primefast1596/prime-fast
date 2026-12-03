@@ -8,6 +8,7 @@ import Select from '../ui/Select';
 import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 import { FOOTER_SECTIONS } from '@/lib/footerLinkInput';
 
 export default function FooterLinkForm({ initial = {} }) {
@@ -30,14 +31,17 @@ export default function FooterLinkForm({ initial = {} }) {
       published,
     };
     try {
-      if (id) {
+      const isUpdate = Boolean(id);
+      if (isUpdate) {
         await api(`/api/footer-links/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
       } else {
         await api('/api/footer-links', { method: 'POST', body: JSON.stringify(payload) });
       }
+      notifySaved(isUpdate, 'Footer link');
       router.push('/admin/footer');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { Toaster } from 'sonner';
 import Sidebar from '@/components/admin/Sidebar';
 import AdminNavbar from '@/components/admin/AdminNavbar';
 
@@ -22,6 +23,7 @@ export default function AdminShell({ children }) {
           <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">{children}</div>
         </main>
       </div>
+      <Toaster position="top-right" richColors closeButton />
     </div>
   );
 }

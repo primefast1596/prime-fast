@@ -11,9 +11,9 @@ import {
   FolderTree,
   Tags,
   ShoppingBag,
-  // TODO: Uncomment if needed later — Coupons, Users, Blog sidebar icons
+  Users,
+  // TODO: Uncomment if needed later — Coupons, Blog sidebar icons
   // TicketPercent,
-  // Users,
   Settings,
   ImageIcon,
   MessageSquare,
@@ -31,7 +31,8 @@ const links = [
   { href: '/admin/categories', label: 'Categories', icon: FolderTree },
   { href: '/admin/attributes', label: 'Attributes', icon: Tags },
   { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
-  // TODO: Uncomment if needed later — Coupons, Blog, Users sections
+  { href: '/admin/customers', label: 'Customers', icon: Users },
+  // TODO: Uncomment if needed later — Coupons, Blog, registered Users sections
   // { href: '/admin/coupons', label: 'Coupons', icon: TicketPercent },
   { href: '/admin/banners', label: 'Homepage', icon: ImageIcon },
   { href: '/admin/testimonials', label: 'Reviews', icon: MessageSquare },

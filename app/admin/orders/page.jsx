@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import OrderTable from '@/components/admin/OrderTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api, shapeOrder } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
@@ -24,7 +25,9 @@ export default function AdminOrders() {
       });
       const shaped = shapeOrder(updated);
       setOrders((prev) => prev.map((o) => (o.id === id ? shaped : o)));
+      notifySaved(true, 'Order status');
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     }
   }

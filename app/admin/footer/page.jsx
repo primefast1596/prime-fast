@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import FooterLinkTable from '@/components/admin/FooterLinkTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 function shape(link) {
   return {
@@ -42,8 +43,10 @@ export default function AdminFooter() {
           if (!window.confirm('Delete this footer link? It will leave the store footer.')) return;
           try {
             await api(`/api/footer-links/${id}`, { method: 'DELETE' });
+            notifyDeleted('Footer link');
             load();
           } catch (err) {
+            notifyError(err.message);
             setError(err.message);
           }
         }}

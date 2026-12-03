@@ -8,6 +8,7 @@ import Textarea from '../ui/Textarea';
 import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 function dateInput(value) {
   if (!value) return '';
@@ -43,7 +44,8 @@ export default function CouponForm({ initial = {} }) {
       oncePerUser,
     };
     try {
-      if (initial._id || initial.id) {
+      const isUpdate = Boolean(initial._id || initial.id);
+      if (isUpdate) {
         await api(`/api/coupons/${initial._id || initial.id}`, {
           method: 'PUT',
           body: JSON.stringify(payload),
@@ -51,9 +53,11 @@ export default function CouponForm({ initial = {} }) {
       } else {
         await api('/api/coupons', { method: 'POST', body: JSON.stringify(payload) });
       }
+      notifySaved(isUpdate, 'Coupon');
       router.push('/admin/coupons');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);

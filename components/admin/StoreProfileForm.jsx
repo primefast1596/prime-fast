@@ -6,23 +6,23 @@ import Textarea from '../ui/Textarea';
 import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 export default function StoreProfileForm({ initial }) {
   const [error, setError] = useState('');
-  const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
     setError('');
-    setSaved(false);
     setSaving(true);
     const form = new FormData(event.currentTarget);
     const payload = Object.fromEntries(form.entries());
     try {
       await api('/api/store-profile', { method: 'PUT', body: JSON.stringify(payload) });
-      setSaved(true);
+      notifySaved(true, 'Contact details');
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);
@@ -89,7 +89,6 @@ export default function StoreProfileForm({ initial }) {
 
       <div className="flex flex-wrap items-center gap-3">
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
-        {saved ? <p className="text-sm text-emerald-700">Contact details saved.</p> : null}
         <Button type="submit" disabled={saving}>
           {saving ? 'Saving…' : 'Save contact details'}
         </Button>

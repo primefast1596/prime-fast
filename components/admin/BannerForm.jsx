@@ -8,6 +8,7 @@ import Textarea from '../ui/Textarea';
 import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 function dateInput(value) {
   if (!value) return '';
@@ -66,7 +67,8 @@ export default function BannerForm({ initial = {} }) {
       active,
     };
     try {
-      if (initial._id || initial.id) {
+      const isUpdate = Boolean(initial._id || initial.id);
+      if (isUpdate) {
         await api(`/api/banners/${initial._id || initial.id}`, {
           method: 'PUT',
           body: JSON.stringify(payload),
@@ -74,9 +76,11 @@ export default function BannerForm({ initial = {} }) {
       } else {
         await api('/api/banners', { method: 'POST', body: JSON.stringify(payload) });
       }
+      notifySaved(isUpdate, 'Banner');
       router.push('/admin/banners');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving('');

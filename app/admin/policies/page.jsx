@@ -5,6 +5,7 @@ import PolicyTable from '@/components/admin/PolicyTable';
 import StoreProfileForm from '@/components/admin/StoreProfileForm';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 function shape(policy) {
   return { ...policy, id: String(policy._id || policy.id), system: Boolean(policy.system) };
@@ -43,8 +44,10 @@ export default function AdminPolicies() {
           if (!window.confirm('Delete this page? It will leave the site and the footer.')) return;
           try {
             await api(`/api/policies/${id}`, { method: 'DELETE' });
+            notifyDeleted('Policy');
             load();
           } catch (err) {
+            notifyError(err.message);
             setError(err.message);
           }
         }}

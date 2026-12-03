@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import TestimonialTable from '@/components/admin/TestimonialTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 function shape(review) {
   return { ...review, id: String(review._id || review.id) };
@@ -34,8 +35,14 @@ export default function AdminTestimonials() {
       <TestimonialTable
         reviews={reviews}
         onDelete={async (id) => {
-          await api(`/api/testimonials/${id}`, { method: 'DELETE' });
-          load();
+          try {
+            await api(`/api/testimonials/${id}`, { method: 'DELETE' });
+            notifyDeleted('Review');
+            load();
+          } catch (err) {
+            notifyError(err.message);
+            setError(err.message);
+          }
         }}
       />
     </div>

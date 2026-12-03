@@ -8,6 +8,7 @@ import Textarea from '../ui/Textarea';
 import Button from '../ui/Button';
 import AdminFormSection from './AdminFormSection';
 import { api } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 export default function TestimonialForm({ initial = {} }) {
   const router = useRouter();
@@ -41,7 +42,8 @@ export default function TestimonialForm({ initial = {} }) {
       active,
     };
     try {
-      if (initial._id || initial.id) {
+      const isUpdate = Boolean(initial._id || initial.id);
+      if (isUpdate) {
         await api(`/api/testimonials/${initial._id || initial.id}`, {
           method: 'PUT',
           body: JSON.stringify(payload),
@@ -49,9 +51,11 @@ export default function TestimonialForm({ initial = {} }) {
       } else {
         await api('/api/testimonials', { method: 'POST', body: JSON.stringify(payload) });
       }
+      notifySaved(isUpdate, 'Testimonial');
       router.push('/admin/testimonials');
       router.refresh();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     } finally {
       setSaving(false);

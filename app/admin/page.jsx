@@ -36,10 +36,34 @@ export default function AdminDashboard() {
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <DashboardCard title="Products" value={stats.products} icon={Package} color="bg-neutral-900" />
-        <DashboardCard title="Orders" value={stats.orders} icon={ShoppingBag} color="bg-emerald-700" />
-        <DashboardCard title="Users" value={stats.users} icon={Users} color="bg-sky-700" />
-        <DashboardCard title="Revenue" value={`₹${stats.revenue.toLocaleString('en-IN')}`} icon={DollarSign} color="bg-amber-700" />
+        <DashboardCard
+          title="Products"
+          value={stats.products}
+          icon={Package}
+          color="bg-neutral-900"
+          href="/admin/products"
+        />
+        <DashboardCard
+          title="Orders"
+          value={stats.orders}
+          icon={ShoppingBag}
+          color="bg-emerald-700"
+          href="/admin/orders"
+        />
+        <DashboardCard
+          title="Users"
+          value={stats.users}
+          icon={Users}
+          color="bg-sky-700"
+          href="/admin/customers"
+        />
+        <DashboardCard
+          title="Revenue"
+          value={`₹${stats.revenue.toLocaleString('en-IN')}`}
+          icon={DollarSign}
+          color="bg-amber-700"
+          href="/admin/orders"
+        />
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import AttributeTable from '@/components/admin/AttributeTable';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import { api } from '@/lib/apiClient';
+import { notifyDeleted, notifyError } from '@/lib/adminNotify';
 
 function shapeAttribute(attr) {
   return {
@@ -37,8 +38,10 @@ export default function AdminAttributes() {
     setError('');
     try {
       await api(`/api/attributes/${id}`, { method: 'DELETE' });
+      notifyDeleted('Attribute');
       load();
     } catch (err) {
+      notifyError(err.message);
       setError(err.message);
     }
   }

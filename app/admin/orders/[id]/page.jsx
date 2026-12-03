@@ -8,6 +8,7 @@ import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import AdminFormSection from '@/components/admin/AdminFormSection';
 import { ORDER_STATUSES, ORDER_STATUS_STYLES } from '@/components/admin/OrderTable';
 import { api, shapeOrder } from '@/lib/apiClient';
+import { notifyError, notifySaved } from '@/lib/adminNotify';
 
 function waHref(phone) {
   const digits = String(phone || '').replace(/\D/g, '');
@@ -36,6 +37,9 @@ export default function AdminOrderDetails() {
         body: JSON.stringify({ status }),
       });
       setOrder(shapeOrder(updated));
+      notifySaved(true, 'Order status');
+    } catch (err) {
+      notifyError(err.message);
     } finally {
       setSaving(false);
     }
