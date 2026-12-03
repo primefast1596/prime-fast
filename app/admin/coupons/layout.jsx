@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Coupons',
-  description: 'Manage Sudhaga coupons.',
+  description: 'Manage Prime Fast EV coupons.',
   canonical: '/admin/coupons',
   indexable: false,
 });

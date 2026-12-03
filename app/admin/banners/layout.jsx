@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Homepage',
-  description: 'Manage Sudhaga homepage banners.',
+  description: 'Manage Prime Fast EV homepage banners.',
   canonical: '/admin/banners',
   indexable: false,
 });

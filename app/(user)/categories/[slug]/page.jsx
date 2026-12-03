@@ -19,7 +19,7 @@ export async function generateMetadata({ params, searchParams }) {
   if (!view) {
     return pageHead({
       title: 'Category not found',
-      description: 'That category is not available at Sudhaga.',
+      description: 'That category is not available at Prime Fast EV.',
       canonical: '/categories',
       indexable: false,
     });
@@ -27,7 +27,7 @@ export async function generateMetadata({ params, searchParams }) {
   const title = pageTitle(view.category.seoTitle, view.category.name);
   const description = metaDescription(
     view.category.metaDescription || view.category.blurb,
-    `Shop ${view.category.name} at Sudhaga.`,
+    `Shop ${view.category.name} at Prime Fast EV.`,
   );
   const canon = cleanCanonical(`/categories/${view.category.slug}`, sp);
   return pageHead({
@@ -196,7 +196,7 @@ export default async function CategoryPage({ params, searchParams }) {
                 Explore more
               </h2>
               <p className="mt-1 text-sm text-neutral-500">
-                Other looks from the Sudhaga edit
+                More from the Prime Fast EV catalog
               </p>
             </div>
             <Link

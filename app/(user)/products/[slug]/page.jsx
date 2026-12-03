@@ -16,7 +16,7 @@ export async function generateMetadata({ params, searchParams }) {
   if (resolved?.redirect) {
     return pageHead({
       title: 'Product',
-      description: 'This product has moved to its current Sudhaga page.',
+      description: 'This product has moved to its current Prime Fast EV page.',
       canonical: resolved.redirect,
       indexable: false,
     });
@@ -24,7 +24,7 @@ export async function generateMetadata({ params, searchParams }) {
   if (!product) {
     return pageHead({
       title: 'Product not found',
-      description: 'That product is not available at Sudhaga.',
+      description: 'That product is not available at Prime Fast EV.',
       canonical: '/products',
       indexable: false,
     });
@@ -32,7 +32,7 @@ export async function generateMetadata({ params, searchParams }) {
   const title = pageTitle(product.seoTitle, product.name);
   const description = metaDescription(
     product.metaDescription || product.description,
-    `${product.name}${product.categoryName ? ` — ${product.categoryName}` : ''} at Sudhaga.`,
+    `${product.name}${product.categoryName ? ` — ${product.categoryName}` : ''} at Prime Fast EV.`,
   );
   const canon = cleanCanonical(productPath(product), sp);
   return pageHead({

@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Reviews',
-  description: 'Manage Sudhaga homepage reviews.',
+  description: 'Manage Prime Fast EV homepage reviews.',
   canonical: '/admin/testimonials',
   indexable: false,
 });

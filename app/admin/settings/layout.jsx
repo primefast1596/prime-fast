@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Settings',
-  description: 'Sudhaga store settings.',
+  description: 'Prime Fast EV store settings.',
   canonical: '/admin/settings',
   indexable: false,
 });

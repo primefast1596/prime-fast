@@ -3,7 +3,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Admin',
-  description: 'Sudhaga store admin.',
+  description: 'Prime Fast EV admin.',
   canonical: '/admin',
   indexable: false,
 });

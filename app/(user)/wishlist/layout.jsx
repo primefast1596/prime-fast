@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Wishlist',
-  description: 'Saved Sudhaga pieces.',
+  description: 'Saved Prime Fast EV items.',
   canonical: '/wishlist',
   indexable: false,
 });

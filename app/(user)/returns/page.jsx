@@ -7,7 +7,7 @@ export async function generateMetadata() {
   const policy = await loadPublicPolicy('returns');
   return pageHead({
     title: policy?.title || 'Returns',
-    description: metaDescription(policy?.summary || policy?.body, 'Sudhaga returns and refunds.'),
+    description: metaDescription(policy?.summary || policy?.body, 'Prime Fast EV returns and refunds.'),
     canonical: '/returns',
   });
 }

@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Attributes',
-  description: 'Manage Sudhaga product attributes.',
+  description: 'Manage Prime Fast EV product attributes.',
   canonical: '/admin/attributes',
   indexable: false,
 });

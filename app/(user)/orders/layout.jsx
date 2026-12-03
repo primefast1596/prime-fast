@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Orders',
-  description: 'Your Sudhaga orders.',
+  description: 'Your Prime Fast EV orders.',
   canonical: '/orders',
   indexable: false,
 });

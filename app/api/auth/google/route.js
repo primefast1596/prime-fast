@@ -29,7 +29,7 @@ export async function POST(req) {
 
     const profile = await verifyFirebaseIdToken(idToken);
     const email = String(profile.email).toLowerCase();
-    const name = String(profile.name || email.split('@')[0]).trim() || 'Sudhaga customer';
+    const name = String(profile.name || email.split('@')[0]).trim() || 'Prime Fast EV customer';
     const avatar = typeof profile.picture === 'string' ? profile.picture : '';
 
     await connectDB();

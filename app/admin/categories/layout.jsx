@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Categories',
-  description: 'Manage Sudhaga categories.',
+  description: 'Manage Prime Fast EV categories.',
   canonical: '/admin/categories',
   indexable: false,
 });

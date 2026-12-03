@@ -8,7 +8,7 @@ export async function generateMetadata() {
   const policy = await loadPublicPolicy('shipping');
   return pageHead({
     title: policy?.title || 'Shipping',
-    description: metaDescription(policy?.summary || policy?.body, 'Sudhaga shipping times, charges, and delivery.'),
+    description: metaDescription(policy?.summary || policy?.body, 'Prime Fast EV shipping times, charges, and delivery.'),
     canonical: '/shipping',
   });
 }

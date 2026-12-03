@@ -7,7 +7,7 @@ export async function generateMetadata() {
   const policy = await loadPublicPolicy('terms');
   return pageHead({
     title: policy?.title || 'Terms and conditions',
-    description: metaDescription(policy?.summary || policy?.body, 'Terms for shopping at Sudhaga.'),
+    description: metaDescription(policy?.summary || policy?.body, 'Terms for shopping at Prime Fast EV.'),
     canonical: '/terms',
   });
 }

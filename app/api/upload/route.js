@@ -16,7 +16,7 @@ export async function POST(req) {
     const result = await getImageKit().upload({
       file: base64,
       fileName: file.name || `upload-${Date.now()}`,
-      folder: '/sudhaga',
+      folder: '/prime-fast',
     });
 
     return ok({ url: result.url, fileId: result.fileId });

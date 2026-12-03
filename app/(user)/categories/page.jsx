@@ -19,7 +19,7 @@ function itemLabel(count) {
 
 export async function generateMetadata({ searchParams }) {
   const description = metaDescription(
-    'Shop Sudhaga by category — festive suits, lehengas, and everyday ethnic wear.',
+    'Shop Prime Fast EV by category — batteries, chargers, motors, and scooter spares.',
   );
   const canon = cleanCanonical('/categories', await searchParams);
   return pageHead({

@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Profile',
-  description: 'Your Sudhaga profile.',
+  description: 'Your Prime Fast EV profile.',
   canonical: '/profile',
   indexable: false,
 });

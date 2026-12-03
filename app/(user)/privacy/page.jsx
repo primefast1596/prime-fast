@@ -7,7 +7,7 @@ export async function generateMetadata() {
   const policy = await loadPublicPolicy('privacy');
   return pageHead({
     title: policy?.title || 'Privacy policy',
-    description: metaDescription(policy?.summary || policy?.body, 'How Sudhaga handles personal information.'),
+    description: metaDescription(policy?.summary || policy?.body, 'How Prime Fast EV handles personal information.'),
     canonical: '/privacy',
   });
 }

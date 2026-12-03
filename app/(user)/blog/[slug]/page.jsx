@@ -16,7 +16,7 @@ export async function generateMetadata({ params, searchParams }) {
   if (!articleView) {
     return pageHead({
       title: 'Article not found',
-      description: 'That article is not available at Sudhaga.',
+      description: 'That article is not available at Prime Fast EV.',
       canonical: '/blog',
       indexable: false,
     });

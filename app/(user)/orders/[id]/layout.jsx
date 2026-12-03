@@ -4,7 +4,7 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   return pageHead({
     title: 'Order',
-    description: 'Your Sudhaga order details.',
+    description: 'Your Prime Fast EV order details.',
     canonical: `/orders/${id}`,
     indexable: false,
   });

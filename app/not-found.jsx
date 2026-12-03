@@ -3,7 +3,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Page not found',
-  description: 'That page is not available at Sudhaga.',
+  description: 'That page is not available at Prime Fast EV.',
   canonical: '/',
   indexable: false,
 });

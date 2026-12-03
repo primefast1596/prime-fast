@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Policies',
-  description: 'Manage Sudhaga contact details and policy pages.',
+  description: 'Manage Prime Fast EV contact details and policy pages.',
   canonical: '/admin/policies',
   indexable: false,
 });

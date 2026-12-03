@@ -7,7 +7,7 @@ export async function generateMetadata({ searchParams }) {
   const canon = cleanCanonical('/blog', await searchParams);
   return pageHead({
     title: 'Blog',
-    description: 'Guides from Sudhaga on choosing ethnic wear, shipping, and returns.',
+    description: 'Guides from Prime Fast EV on EV batteries, chargers, shipping, and returns.',
     canonical: canon.alternates.canonical,
     indexable: !canon.robots,
   });
@@ -25,7 +25,7 @@ export default async function BlogPage() {
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-bold tracking-tight text-neutral-950">Blog</h1>
       <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-        Short guides for shopping Sudhaga. Each article links back to the shop, shipping, and returns pages.
+        Short guides for shopping Prime Fast EV. Each article links back to the shop, shipping, and returns pages.
       </p>
       {articles.length === 0 ? (
         <p className="mt-8 text-sm text-neutral-500">No articles yet.</p>

@@ -2,7 +2,7 @@ import { pageHead } from '@/lib/pageMeta';
 
 export const metadata = pageHead({
   title: 'Cart',
-  description: 'Review the Sudhaga pieces in your bag before checkout.',
+  description: 'Review the Prime Fast EV items in your bag before checkout.',
   canonical: '/cart',
   indexable: false,
 });

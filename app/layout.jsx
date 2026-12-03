@@ -38,7 +38,7 @@ export const metadata = {
     description: HOME_DESCRIPTION,
     images: [
       {
-        url: "/logo.png",
+        url: "/og-default.jpg",
         width: 1200,
         height: 630,
         alt: BRAND.title,
@@ -49,14 +49,15 @@ export const metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/logo.png"],
+    images: ["/og-default.jpg"],
   },
   icons: {
     icon: [
-      { url: "/logo.png", type: "image/png", sizes: "32x32" },
-      { url: "/logo.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+      { url: BRAND.mark.icon, type: "image/png", sizes: "512x512" },
     ],
-    apple: [{ url: "/logo.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

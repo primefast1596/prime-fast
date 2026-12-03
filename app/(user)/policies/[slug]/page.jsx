@@ -10,7 +10,7 @@ export async function generateMetadata({ params }) {
   if (SYSTEM_PATHS[slug]) {
     return pageHead({
       title: 'Policy',
-      description: 'Sudhaga policy page.',
+      description: 'Prime Fast EV policy page.',
       canonical: SYSTEM_PATHS[slug],
     });
   }
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
     if (!policy) {
       return pageHead({
         title: 'Page not found',
-        description: 'That page is not available at Sudhaga.',
+        description: 'That page is not available at Prime Fast EV.',
         canonical: '/contact',
         indexable: false,
       });
