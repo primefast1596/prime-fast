@@ -28,15 +28,15 @@ function ArrivalCard({ product }) {
   const href = productPath(product);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:rounded-3xl">
-      <div className="relative aspect-[5/6] overflow-hidden bg-[#F8FAFC]">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--theme-primary)]/20 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:rounded-3xl">
+      <div className="relative aspect-[5/6] overflow-hidden bg-[var(--brand-tint)]">
         <Link href={href} className="absolute inset-0">
           <ProductImage src={product.image} alt={productAlt(product)} className="object-cover" sizes="(max-width: 768px) 80vw, 25vw" />
         </Link>
 
         <ProductQuickActions product={product} />
 
-        <span className="pointer-events-none absolute bottom-2 left-2 z-10 rounded-md bg-[#DCFCE7] px-1.5 py-1 text-[9px] font-semibold uppercase tracking-[0.04em] text-[#166534] shadow-sm sm:bottom-4 sm:left-3 sm:px-2.5 sm:py-1.5 sm:text-[11px]">
+        <span className="pointer-events-none absolute bottom-2 left-2 z-10 rounded-md bg-[var(--theme-primary)] px-1.5 py-1 text-[9px] font-semibold uppercase tracking-[0.04em] text-[var(--theme-secondary)] shadow-sm sm:bottom-4 sm:left-3 sm:px-2.5 sm:py-1.5 sm:text-[11px]">
           Just dropped
         </span>
       </div>
@@ -58,7 +58,7 @@ function ArrivalCard({ product }) {
             <span className="text-xs text-neutral-400 line-through sm:mt-1 sm:text-sm">{money(product.originalPrice)}</span>
           ) : null}
           {discount > 0 ? (
-            <span className="rounded-sm bg-[#DCFCE7] px-1.5 py-0.5 text-[10px] font-semibold text-[#166534] sm:mt-1.5 sm:text-xs">
+            <span className="rounded-sm bg-[var(--theme-primary)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--theme-secondary)] sm:mt-1.5 sm:text-xs">
               {discount}% off
             </span>
           ) : null}
@@ -74,13 +74,13 @@ export default function NewArrivals({ products = [] }) {
   if (!arrivals.length) return null;
 
   return (
-    <section className="bg-white py-14 sm:py-16">
+    <section className="bg-[var(--theme-secondary)] py-14 sm:py-16">
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-5 max-w-2xl text-center">
           <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-10 bg-[#4D9E18]/40" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#4D9E18]">Fresh drop</p>
-            <span className="h-px w-10 bg-[#4D9E18]/40" />
+            <span className="h-px w-10 bg-[var(--theme-primary)]/50" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--theme-primary)]">Fresh drop</p>
+            <span className="h-px w-10 bg-[var(--theme-primary)]/50" />
           </div>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-neutral-950 md:text-4xl">New Arrivals</h2>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-neutral-500">

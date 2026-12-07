@@ -187,7 +187,7 @@ export default function CartDrawer() {
             <Link
               href="/checkout"
               onClick={closeCart}
-              className="mt-4 flex h-12 items-center justify-center rounded-full bg-[#4D9E18] text-sm font-semibold text-white transition hover:bg-[#3D8212]"
+              className="mt-4 flex h-12 items-center justify-center rounded-full bg-[var(--theme-primary)] text-sm font-semibold text-[var(--theme-secondary)] transition hover:bg-[var(--brand-hover)]"
             >
               Checkout
             </Link>

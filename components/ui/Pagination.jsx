@@ -11,7 +11,7 @@ export default function Pagination({ current = 1, total = 1, hrefFor }) {
           href={hrefFor(p)}
           aria-current={p === current ? 'page' : undefined}
           className={`flex h-10 w-10 items-center justify-center rounded-lg ${
-            p === current ? 'bg-[#4D9E18] text-white' : 'border border-[#E2E8F0] bg-white hover:border-[#4D9E18]/40'
+            p === current ? 'bg-[var(--theme-primary)] text-[var(--theme-secondary)]' : 'border border-[#E2E8F0] bg-white hover:border-[var(--theme-primary)]/40'
           }`}
         >
           {p}

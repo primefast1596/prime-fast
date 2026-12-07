@@ -33,10 +33,10 @@ export function ProductCartButton({ product, overlay = false, compact = false })
         overlay ? (compact ? 'h-9 w-9' : 'h-10 w-10') : 'h-8 w-8'
       } ${
         inCart
-          ? 'bg-[#4D9E18] text-white ring-[#4D9E18]'
+          ? 'bg-[var(--brand)] text-[var(--theme-secondary)] ring-[var(--brand)]'
           : overlay
             ? 'bg-white/90 text-neutral-800 shadow-sm backdrop-blur-md hover:scale-105 hover:bg-white'
-            : 'bg-[#ECFDF5] text-[#4D9E18] hover:bg-[#3D8212] hover:text-white'
+            : 'bg-[var(--brand-tint)] text-[var(--brand)] hover:bg-[var(--brand-hover)] hover:text-[var(--theme-secondary)]'
       }`}
     >
       <ShoppingBag className="h-4 w-4" strokeWidth={1.75} />

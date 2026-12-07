@@ -372,7 +372,7 @@ export default function CheckoutPage() {
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="mb-3 flex items-center gap-3">
-            <span className="h-px w-8 bg-[var(--brand,#4D9E18)]" />
+            <span className="h-px w-8 bg-[var(--brand)]" />
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-neutral-500">
               Secure checkout
             </p>

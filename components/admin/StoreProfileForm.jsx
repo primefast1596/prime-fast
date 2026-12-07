@@ -8,9 +8,38 @@ import AdminFormSection from './AdminFormSection';
 import { api } from '@/lib/apiClient';
 import { notifyError, notifySaved } from '@/lib/adminNotify';
 
+function ThemeColorField({ label, name, value, onChange, hint }) {
+  const picker = /^#[0-9A-Fa-f]{6}$/.test(value) ? value : '#AE9367';
+
+  return (
+    <div>
+      <span className="mb-1.5 block text-sm font-medium text-neutral-800">{label}</span>
+      <div className="flex items-center gap-3">
+        <input
+          type="color"
+          aria-label={label}
+          value={picker}
+          onChange={(event) => onChange(event.target.value.toUpperCase())}
+          className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border border-neutral-200 bg-white p-1"
+        />
+        <input
+          name={name}
+          value={value}
+          spellCheck={false}
+          onChange={(event) => onChange(event.target.value.toUpperCase())}
+          className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 font-mono text-sm uppercase text-neutral-900 outline-none transition focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10"
+        />
+      </div>
+      {hint ? <p className="mt-1.5 text-xs text-neutral-500">{hint}</p> : null}
+    </div>
+  );
+}
+
 export default function StoreProfileForm({ initial }) {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [themePrimary, setThemePrimary] = useState(initial.themePrimary || '#AE9367');
+  const [themeSecondary, setThemeSecondary] = useState(initial.themeSecondary || '#FFFFFF');
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -20,7 +49,7 @@ export default function StoreProfileForm({ initial }) {
     const payload = Object.fromEntries(form.entries());
     try {
       await api('/api/store-profile', { method: 'PUT', body: JSON.stringify(payload) });
-      notifySaved(true, 'Contact details');
+      notifySaved(true, 'Settings');
     } catch (err) {
       notifyError(err.message);
       setError(err.message);
@@ -31,6 +60,42 @@ export default function StoreProfileForm({ initial }) {
 
   return (
     <form onSubmit={handleSubmit} className="mb-8 space-y-5">
+      <AdminFormSection
+        title="Theme colours"
+        description="These two colours drive the whole storefront. Primary is the accent. Secondary is the background and the text on accent blocks."
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <ThemeColorField
+            label="Primary colour"
+            name="themePrimary"
+            value={themePrimary}
+            onChange={setThemePrimary}
+            hint="Buttons, labels, banners, and highlights."
+          />
+          <ThemeColorField
+            label="Secondary colour"
+            name="themeSecondary"
+            value={themeSecondary}
+            onChange={setThemeSecondary}
+            hint="Page background and text that sits on the primary colour."
+          />
+        </div>
+        <div className="overflow-hidden rounded-xl border border-neutral-200">
+          <div
+            className="flex items-center justify-between gap-4 px-4 py-5"
+            style={{ background: themePrimary, color: themeSecondary }}
+          >
+            <span className="text-sm font-semibold">Primary</span>
+            <span
+              className="rounded-full px-3 py-1 text-xs font-semibold"
+              style={{ background: themeSecondary, color: themePrimary }}
+            >
+              Secondary
+            </span>
+          </div>
+        </div>
+      </AdminFormSection>
+
       <AdminFormSection
         title="WhatsApp orders"
         description="Receiving WhatsApp number for all storefront orders. Enter country code + 10-digit number (digits only, e.g. 919876543210)."
@@ -90,7 +155,7 @@ export default function StoreProfileForm({ initial }) {
       <div className="flex flex-wrap items-center gap-3">
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
         <Button type="submit" disabled={saving}>
-          {saving ? 'Saving…' : 'Save contact details'}
+          {saving ? 'Saving…' : 'Save settings'}
         </Button>
       </div>
     </form>

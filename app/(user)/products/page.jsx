@@ -63,8 +63,8 @@ export default async function ProductsPage({ searchParams }) {
     <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 md:py-8 lg:px-8">
       <div className="mb-6 md:mb-8">
         <div className="flex items-center gap-3">
-          <span className="h-px w-8 bg-[#4D9E18]" />
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#4D9E18]">Shop</p>
+          <span className="h-px w-8 bg-[var(--theme-primary)]" />
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--theme-primary)]">Shop</p>
         </div>
         <h1 className="mt-2 text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
           {filters.search ? `Results for “${filters.search}”` : 'All Products'}
@@ -79,7 +79,7 @@ export default async function ProductsPage({ searchParams }) {
             <p className="mx-auto mt-2 max-w-md text-sm text-neutral-500">
               Try another category, voltage, brand, or price — or clear filters to see the full catalog.
             </p>
-            <Link href={clearHref} className="mt-6 inline-flex rounded-full bg-[#4D9E18] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3D8212]">
+            <Link href={clearHref} className="mt-6 inline-flex rounded-full bg-[var(--theme-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--theme-secondary)] transition hover:bg-[var(--brand-hover)]">
               Clear filters
             </Link>
           </div>

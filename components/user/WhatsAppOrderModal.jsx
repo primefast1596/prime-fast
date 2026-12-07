@@ -294,7 +294,7 @@ function WhatsAppOrderDialog({
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Rajesh Kumar"
                 autoComplete="name"
-                className="h-11 w-full rounded-xl border border-neutral-200 bg-white px-3.5 text-sm text-neutral-900 outline-none transition focus:border-[#4D9E18] focus:ring-2 focus:ring-[#4D9E18]/20"
+                className="h-11 w-full rounded-xl border border-neutral-200 bg-white px-3.5 text-sm text-neutral-900 outline-none transition focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
               />
             </div>
 
@@ -311,7 +311,7 @@ function WhatsAppOrderDialog({
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="10-digit mobile number"
                 autoComplete="tel"
-                className="h-11 w-full rounded-xl border border-neutral-200 bg-white px-3.5 text-sm text-neutral-900 outline-none transition focus:border-[#4D9E18] focus:ring-2 focus:ring-[#4D9E18]/20"
+                className="h-11 w-full rounded-xl border border-neutral-200 bg-white px-3.5 text-sm text-neutral-900 outline-none transition focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
               />
             </div>
 
@@ -327,7 +327,7 @@ function WhatsAppOrderDialog({
                 onChange={(e) => setCityPincode(e.target.value)}
                 placeholder="e.g. Pune, 411001"
                 autoComplete="postal-code"
-                className="h-11 w-full rounded-xl border border-neutral-200 bg-white px-3.5 text-sm text-neutral-900 outline-none transition focus:border-[#4D9E18] focus:ring-2 focus:ring-[#4D9E18]/20"
+                className="h-11 w-full rounded-xl border border-neutral-200 bg-white px-3.5 text-sm text-neutral-900 outline-none transition focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
               />
             </div>
           </div>
@@ -355,7 +355,7 @@ function WhatsAppOrderDialog({
           </button>
 
           <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-neutral-500">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#4D9E18]" />
+            <ShieldCheck className="h-3.5 w-3.5 text-[var(--theme-primary)]" />
             No advance payment needed right now. Confirm directly on WhatsApp.
           </p>
         </form>

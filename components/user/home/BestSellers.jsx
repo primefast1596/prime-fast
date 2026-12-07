@@ -29,15 +29,15 @@ function BestSellerCard({ product }) {
   const href = productPath(product);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:rounded-3xl">
-      <div className="relative aspect-[5/6] overflow-hidden bg-[#F8FAFC]">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--theme-primary)]/20 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md sm:rounded-3xl">
+      <div className="relative aspect-[5/6] overflow-hidden bg-[var(--brand-tint)]">
         <Link href={href} className="absolute inset-0">
           <ProductImage src={product.image} alt={productAlt(product)} className="object-cover" sizes="(max-width: 768px) 80vw, 25vw" />
         </Link>
 
         <ProductQuickActions product={product} />
 
-        <span className="pointer-events-none absolute bottom-2 left-2 z-10 rounded-md bg-[#DCFCE7] px-1.5 py-1 text-[9px] font-semibold uppercase tracking-[0.04em] text-[#166534] shadow-sm sm:bottom-4 sm:left-3 sm:px-2.5 sm:py-1.5 sm:text-[11px]">
+        <span className="pointer-events-none absolute bottom-2 left-2 z-10 rounded-md bg-[var(--theme-primary)] px-1.5 py-1 text-[9px] font-semibold uppercase tracking-[0.04em] text-[var(--theme-secondary)] shadow-sm sm:bottom-4 sm:left-3 sm:px-2.5 sm:py-1.5 sm:text-[11px]">
           Buy 1 Get 1 Free
         </span>
       </div>
@@ -59,7 +59,7 @@ function BestSellerCard({ product }) {
             <span className="text-xs text-neutral-400 line-through sm:mt-1 sm:text-sm">{money(product.originalPrice)}</span>
           ) : null}
           {discount > 0 ? (
-            <span className="rounded-sm bg-[#DCFCE7] px-1.5 py-0.5 text-[10px] font-semibold text-[#166534] sm:mt-1.5 sm:text-xs">
+            <span className="rounded-sm bg-[var(--theme-primary)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--theme-secondary)] sm:mt-1.5 sm:text-xs">
               {discount}% off
             </span>
           ) : null}
@@ -75,13 +75,13 @@ export default function BestSellers({ products = [] }) {
   if (!bestSellers.length) return null;
 
   return (
-    <section className="bg-[#F4F6F8] py-14 sm:py-16">
+    <section className="bg-[var(--theme-secondary)] py-14 sm:py-16">
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#4D9E18]" />
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#4D9E18]">Most loved</p>
+              <span className="h-px w-8 bg-[var(--theme-primary)]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--theme-primary)]">Most loved</p>
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-neutral-950 md:text-[2rem]">Best Sellers</h2>
             <p className="mt-1 text-sm text-neutral-500">
@@ -91,7 +91,7 @@ export default function BestSellers({ products = [] }) {
 
           <Link
             href="/products"
-            className="hidden items-center gap-1.5 text-sm font-semibold text-[#4D9E18] transition hover:gap-2.5 hover:text-[#3D8212] sm:inline-flex"
+            className="hidden items-center gap-1.5 text-sm font-semibold text-[var(--theme-primary)] transition hover:gap-2.5 hover:text-[var(--brand-hover)] sm:inline-flex"
           >
             View all
             <ArrowRight className="h-4 w-4" />
@@ -108,7 +108,7 @@ export default function BestSellers({ products = [] }) {
           </Swiper>
           <Link
             href="/products"
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4D9E18]"
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--theme-primary)]"
           >
             View all
             <ArrowRight className="h-4 w-4" />

@@ -284,7 +284,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
 
             {discount > 0 ? (
               <div className="absolute left-3 top-3 z-10 sm:left-4 sm:top-4">
-                <span className="inline-flex items-center rounded-full bg-[#4D9E18] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+                <span className="inline-flex items-center rounded-full bg-[var(--theme-primary)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--theme-secondary)]">
                   -{discount}% off
                 </span>
               </div>
@@ -368,7 +368,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
           </div>
 
           <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-y border-[#E4E4E7] py-5">
-            <span className="text-3xl font-medium tracking-tight text-[#4D9E18] md:text-[2.35rem]">
+            <span className="text-3xl font-medium tracking-tight text-[var(--theme-primary)] md:text-[2.35rem]">
               ₹{activePrice.toLocaleString('en-IN')}
             </span>
             {product.originalPrice && product.originalPrice > activePrice ? (
@@ -377,12 +377,12 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
               </span>
             ) : null}
             {discount > 0 ? (
-              <span className="text-sm font-medium text-[#4D9E18]">
+              <span className="text-sm font-medium text-[var(--theme-primary)]">
                 Save ₹{(product.originalPrice - activePrice).toLocaleString('en-IN')} ({discount}% off)
               </span>
             ) : null}
             {specs.warranty ? (
-              <span className="rounded bg-[#ECFDF5] px-2 py-1 text-xs font-semibold text-[#4D9E18]">
+              <span className="rounded bg-[var(--brand-tint)] px-2 py-1 text-xs font-semibold text-[var(--theme-primary)]">
                 {specs.warranty} warranty
               </span>
             ) : null}
@@ -407,7 +407,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
                 <button
                   type="button"
                   onClick={() => setSpecGuideOpen(true)}
-                  className="text-xs font-medium text-[#4D9E18] underline decoration-[#4D9E18]/40 underline-offset-4 transition hover:text-[#76C82A]"
+                  className="text-xs font-medium text-[var(--theme-primary)] underline decoration-[var(--theme-primary)]/40 underline-offset-4 transition hover:text-[var(--brand-bright)]"
                 >
                   Spec guide
                 </button>
@@ -416,7 +416,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
                 {specChips.map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-lg bg-[#ECFDF5] px-3 py-2 text-sm font-medium text-[#4D9E18]"
+                    className="rounded-lg bg-[var(--brand-tint)] px-3 py-2 text-sm font-medium text-[var(--theme-primary)]"
                   >
                     {chip}
                   </span>
@@ -465,8 +465,8 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
                         onClick={() => selectOption(group.slug, value)}
                         className={`h-11 min-w-[3.15rem] px-3.5 text-sm font-medium transition ${
                           selected === value
-                            ? 'bg-[#4D9E18] text-white'
-                            : 'bg-[#F8FAFC] text-[#18181B] ring-1 ring-[#E4E4E7] hover:bg-[#ECFDF5]'
+                            ? 'bg-[var(--theme-primary)] text-[var(--theme-secondary)]'
+                            : 'bg-[#F8FAFC] text-[#18181B] ring-1 ring-[#E4E4E7] hover:bg-[var(--brand-tint)]'
                         }`}
                       >
                         {value}
@@ -478,8 +478,8 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
             );
           })}
 
-          <div className="mt-7 flex items-center gap-3 border-l-2 border-[#4D9E18] bg-[#F8FAFC] px-4 py-3">
-            <Flame className="h-4 w-4 shrink-0 text-[#4D9E18]" strokeWidth={1.75} />
+          <div className="mt-7 flex items-center gap-3 border-l-2 border-[var(--theme-primary)] bg-[#F8FAFC] px-4 py-3">
+            <Flame className="h-4 w-4 shrink-0 text-[var(--theme-primary)]" strokeWidth={1.75} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-3 text-sm">
                 <span className="font-medium text-[#18181B]">Moving fast</span>
@@ -487,7 +487,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
               </div>
               <div className="mt-2 h-1 w-full overflow-hidden bg-[#E4E4E7]">
                 <div
-                  className="h-full bg-[#4D9E18] transition-all duration-700"
+                  className="h-full bg-[var(--theme-primary)] transition-all duration-700"
                   style={{ width: `${Math.max(12, 100 - stockPercent)}%` }}
                 />
               </div>
@@ -522,7 +522,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Button
-                className="group h-12 w-full gap-2 rounded-none bg-[#4D9E18] text-sm font-medium tracking-wide hover:bg-[#76C82A]"
+                className="group h-12 w-full gap-2 rounded-none bg-[var(--theme-primary)] text-sm font-medium tracking-wide hover:bg-[var(--brand-bright)]"
                 onClick={() => addItem(false)}
                 disabled={!inStock}
               >
@@ -547,7 +547,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
           <button
             type="button"
             onClick={() => addItem(true)}
-            className="mt-3 flex h-12 w-full items-center justify-center border border-[#4D9E18] text-sm font-medium tracking-wide text-[#4D9E18] transition hover:bg-[#4D9E18] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-3 flex h-12 w-full items-center justify-center border border-[var(--theme-primary)] text-sm font-medium tracking-wide text-[var(--theme-primary)] transition hover:bg-[var(--theme-primary)] hover:text-[var(--theme-secondary)] disabled:cursor-not-allowed disabled:opacity-50"
             disabled={!inStock}
           >
             {inStock ? 'Buy Now — Instant Checkout' : 'Out of stock'}
@@ -639,7 +639,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
                     'India-focused catalog for Prime Fast EV',
                   ].map((point, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#4D9E18]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--theme-primary)]">
                         <Check className="h-3 w-3 text-white" strokeWidth={2.5} />
                       </span>
                       <span className="text-sm leading-snug text-[#18181B]">{point}</span>
@@ -774,7 +774,7 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
 
                   <button
                     type="button"
-                    className="mt-8 inline-flex h-11 w-full items-center justify-center gap-2 bg-[#4D9E18] text-sm font-medium tracking-wide text-white transition hover:bg-[#3D8212] sm:w-auto sm:min-w-[11rem] sm:self-start"
+                    className="mt-8 inline-flex h-11 w-full items-center justify-center gap-2 bg-[var(--theme-primary)] text-sm font-medium tracking-wide text-[var(--theme-secondary)] transition hover:bg-[var(--brand-hover)] sm:w-auto sm:min-w-[11rem] sm:self-start"
                   >
                     <PenLine className="h-3.5 w-3.5" />
                     Write a review
@@ -795,8 +795,8 @@ export default function ProductDetails({ product, relatedProducts = [] }) {
                       type="button"
                       className={`px-3.5 py-1.5 text-xs font-medium transition ${
                         i === 0
-                          ? 'bg-[#4D9E18] text-white'
-                          : 'bg-[#DCFCE7] text-[#166534] hover:bg-[#bbf7d0]'
+                          ? 'bg-[var(--theme-primary)] text-[var(--theme-secondary)]'
+                          : 'bg-[var(--brand-tint)] text-[var(--theme-primary)] hover:bg-[var(--brand-bright)]'
                       }`}
                     >
                       {filter}

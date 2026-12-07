@@ -36,9 +36,10 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={siteSchema()} />
+      <div className="home-theme">
       <div className="mx-auto w-full max-w-[1400px] overflow-x-clip px-4 sm:px-6 lg:px-8">
         <h1 className="mx-auto mb-6 max-w-3xl pt-6 text-center text-2xl font-bold tracking-tight text-neutral-950 md:text-3xl">
-          EV batteries & spares — Smart · Clean · Future
+          EV batteries & spares — <span className="text-[var(--theme-primary)]">Smart · Clean · Future</span>
         </h1>
         <HeroBanner slides={home.hero} />
         <CategoryShowcase categories={home.categories} />
@@ -53,6 +54,7 @@ export default async function HomePage() {
       <Testimonials items={home.testimonials} />
       <div className="mx-auto w-full max-w-[1400px] overflow-x-clip px-4 sm:px-6 lg:px-8">
         <TrustBar variant="dark" />
+      </div>
       </div>
     </>
   );

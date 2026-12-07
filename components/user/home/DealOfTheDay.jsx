@@ -1,24 +1,16 @@
 import Link from 'next/link';
-import { BRAND } from '@/lib/brand';
 import RemoteImg from '@/components/ui/RemoteImg';
 
-const PANEL = BRAND.accent;
-const HIGHLIGHT = '#E8FF6B';
-const FLAG_COLORS = [
-  BRAND.accentBright,
-  '#E8FF6B',
-  BRAND.accentHover,
-  '#A3E635',
-  '#FACC15',
-  '#86EFAC',
-  BRAND.accent,
-  '#FFFFFF',
-];
+const GOLD = 'var(--theme-primary)';
+const GOLD_DEEP = 'var(--brand-hover)';
+const PANEL = GOLD;
+const HIGHLIGHT = 'var(--theme-secondary)';
+const FLAG_COLORS = [GOLD, 'var(--theme-secondary)', 'var(--brand-bright)', 'var(--theme-secondary)', GOLD_DEEP, 'var(--theme-secondary)'];
 
 function Bunting() {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 z-20 overflow-hidden" aria-hidden="true">
-      <div className="h-px bg-white/40" />
+      <div className="h-px bg-[var(--theme-secondary)]/40" />
       <div className="flex">
         {Array.from({ length: 36 }, (_, index) => (
           <span
@@ -44,17 +36,17 @@ function Garland({ side }) {
       className={`pointer-events-none absolute top-5 z-20 hidden flex-col items-center sm:top-6 sm:flex ${position}`}
       aria-hidden="true"
     >
-      <span className="h-8 w-px bg-white/50" />
+      <span className="h-8 w-px bg-[var(--theme-secondary)]/50" />
       <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: HIGHLIGHT }} />
-      <span className="mt-1 h-2 w-2 rounded-full" style={{ backgroundColor: BRAND.accentBright }} />
-      <span className="mt-1 h-2.5 w-2.5 rounded-full bg-white/90" />
+      <span className="mt-1 h-2 w-2 rounded-full bg-[var(--brand-bright)]" />
+      <span className="mt-1 h-2.5 w-2.5 rounded-full bg-[var(--theme-secondary)]/90" />
     </div>
   );
 }
 
 function Ornament() {
   return (
-    <svg viewBox="0 0 24 24" className="mt-5 h-4 w-4 text-white/85" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="mt-5 h-4 w-4 text-[var(--theme-secondary)]/85" aria-hidden="true">
       <circle cx="12" cy="12" r="1.4" fill="currentColor" />
       <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" strokeWidth="0.7" />
       <path
@@ -70,7 +62,7 @@ function Ornament() {
 function PromoPanel({ children, className = '' }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[1.25rem] border border-white/25 shadow-[0_16px_40px_rgba(61,130,18,0.22)] sm:rounded-[1.75rem] ${className}`}
+      className={`relative overflow-hidden rounded-[1.25rem] border border-[var(--theme-secondary)]/40 shadow-[0_16px_40px_rgba(174,147,103,0.28)] sm:rounded-[1.75rem] ${className}`}
       style={{ backgroundColor: PANEL }}
     >
       <Bunting />
@@ -84,10 +76,10 @@ function PromoPanel({ children, className = '' }) {
 function Banner({ title, subtitle, href }) {
   const content = (
     <div className="px-5 pb-6 pt-8 text-center sm:px-6 sm:pb-9 sm:pt-12">
-      <h2 className="text-xl font-bold uppercase tracking-[0.12em] text-white sm:text-4xl sm:tracking-[0.14em]">
+      <h2 className="text-xl font-bold uppercase tracking-[0.12em] text-[var(--theme-secondary)] sm:text-4xl sm:tracking-[0.14em]">
         {title}
       </h2>
-      <p className="mx-auto mt-2 max-w-xl text-[13px] leading-snug italic text-white/95 sm:text-[15px]">
+      <p className="mx-auto mt-2 max-w-xl text-[13px] leading-snug italic text-[var(--theme-secondary)]/95 sm:text-[15px]">
         {subtitle}
       </p>
     </div>
@@ -133,7 +125,7 @@ function CenterPanel({ banner }) {
   return (
     <PromoPanel className="min-h-[280px] sm:h-[480px] lg:h-[580px]">
       <div className="flex h-full flex-col items-center justify-center px-5 py-8 text-center sm:px-8 sm:py-10">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/80 sm:text-[11px] sm:tracking-[0.28em]">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--theme-secondary)]/80 sm:text-[11px] sm:tracking-[0.28em]">
           {banner.badge || 'The EV edit'}
         </p>
         <h3
@@ -142,12 +134,12 @@ function CenterPanel({ banner }) {
         >
           {banner.title}
         </h3>
-        <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-white/95 sm:mt-4 sm:text-sm">{banner.subtitle}</p>
+        <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-[var(--theme-secondary)]/95 sm:mt-4 sm:text-sm">{banner.subtitle}</p>
         <Ornament />
         <Link
           href={banner.href || '/products'}
-          className="mt-4 inline-flex items-center rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition duration-300 hover:brightness-95 sm:mt-5"
-          style={{ color: BRAND.accentHover }}
+          className="mt-4 inline-flex items-center rounded-full bg-[var(--theme-secondary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] transition duration-300 hover:brightness-95 sm:mt-5"
+          style={{ color: GOLD }}
         >
           {banner.cta || 'Shop the edit'}
         </Link>

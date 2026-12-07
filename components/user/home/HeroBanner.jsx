@@ -169,7 +169,7 @@ export default function HeroBanner({ slides = [] }) {
                   </span>
                 </span>
                 {slide.badge && (
-                  <span className="absolute right-4 top-4 flex h-[4.5rem] w-[4.5rem] rotate-12 items-center justify-center rounded-full bg-[#ff4f93] px-2 text-center text-[10px] font-bold uppercase leading-tight text-white shadow-md">
+                  <span className="absolute right-4 top-4 flex h-[4.5rem] w-[4.5rem] rotate-12 items-center justify-center rounded-full bg-[var(--theme-primary)] px-2 text-center text-[10px] font-bold uppercase leading-tight text-[var(--theme-secondary)] shadow-md">
                     {slide.badge}
                   </span>
                 )}
@@ -188,7 +188,7 @@ export default function HeroBanner({ slides = [] }) {
             aria-current={slideIndex === realIndex}
             onClick={() => goTo(slideIndex)}
             className={`rounded-full transition-all duration-300 ${
-              slideIndex === realIndex ? 'h-2.5 w-2.5 bg-[#2f6fed]' : 'h-2 w-2 bg-[#c9d7fb] hover:bg-[#9bb6f5]'
+              slideIndex === realIndex ? 'h-2.5 w-2.5 bg-[var(--theme-primary)]' : 'h-2 w-2 bg-white ring-1 ring-[var(--theme-primary)]/40 hover:bg-[var(--brand-tint)]'
             }`}
           />
         ))}

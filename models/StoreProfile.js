@@ -18,6 +18,8 @@ const StoreProfileSchema = new mongoose.Schema(
     grievanceEmail: { type: String, default: '' },
     grievancePhone: { type: String, default: '' },
     contactIntro: { type: String, default: '' },
+    themePrimary: { type: String, default: '#AE9367' },
+    themeSecondary: { type: String, default: '#FFFFFF' },
   },
   { timestamps: true }
 );

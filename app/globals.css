@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --theme-primary: #ae9367;
+  --theme-secondary: #ffffff;
+  --background: var(--theme-secondary);
   --foreground: #18181b;
   --surface: #f8fafc;
   --border: #e4e4e7;
   --muted: #52525b;
-  --brand: #4d9e18;
-  --brand-hover: #3d8212;
-  --brand-tint: #ecfdf5;
-  --brand-bright: #76c82a;
+  --brand: var(--theme-primary);
+  --brand-hover: color-mix(in srgb, var(--theme-primary) 72%, #141414);
+  --brand-tint: color-mix(in srgb, var(--theme-primary) 14%, var(--theme-secondary));
+  --brand-bright: color-mix(in srgb, var(--theme-primary) 58%, var(--theme-secondary));
   --surface-muted: #f4f6f8;
   --section-dark: #14181f;
-  /* Alias so existing components using --brand-gold pick up EV green */
-  --brand-gold: #4d9e18;
+  --brand-gold: var(--theme-primary);
 }
 
 @theme inline {
@@ -27,7 +28,7 @@
   --color-brand-tint: var(--brand-tint);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --animate-offer-marquee: offer-marquee 28s linear infinite;
+  --animate-offer-marquee: offer-marquee 42s linear infinite;
 
   @keyframes offer-marquee {
     from {
@@ -46,7 +47,7 @@ body {
 }
 
 body {
-  background: #ffffff;
+  background: var(--theme-secondary);
   color: #18181b;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -113,5 +114,104 @@ body {
   to {
     transform: translate(var(--tx, 100px), var(--ty, -100px)) scale(1);
     opacity: 0;
+  }
+}
+
+@keyframes welcome-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes welcome-card-in {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.86);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes welcome-card-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+}
+
+@keyframes welcome-glow {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-backdrop {
+  animation: welcome-backdrop-in 0.35s ease both;
+}
+
+.welcome-backdrop.is-leaving {
+  animation: welcome-backdrop-in 0.22s ease reverse both;
+}
+
+.welcome-card {
+  animation: welcome-card-in 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-card.is-leaving {
+  animation: welcome-card-out 0.22s ease both;
+}
+
+.welcome-glow {
+  animation: welcome-glow 2.8s ease-in-out infinite;
+}
+
+.welcome-rise {
+  animation: welcome-rise 0.5s ease both;
+}
+
+.welcome-rise-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.welcome-rise-delay-2 {
+  animation-delay: 0.22s;
+}
+
+.welcome-rise-delay-3 {
+  animation-delay: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-backdrop,
+  .welcome-card,
+  .welcome-glow,
+  .welcome-rise {
+    animation: none;
   }
 }

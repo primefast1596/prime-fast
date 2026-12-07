@@ -21,7 +21,7 @@ export default function AdminSettings() {
     <div>
       <AdminPageHeader
         title="Settings"
-        description="WhatsApp order receiving number, seller contact, and store defaults."
+        description="Theme colours, WhatsApp order number, seller contact, and store defaults."
       />
 
       {error ? <p className="mb-4 text-sm text-red-600">{error}</p> : null}

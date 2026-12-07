@@ -37,7 +37,7 @@ export default function ReadyToShipButton({ product }) {
       onClick={goCheckout}
       disabled={pending}
       aria-label={`Buy ${product.name} now`}
-      className="mt-2.5 hidden w-fit cursor-pointer items-center gap-1.5 rounded-md border-0 bg-[#4D9E18] px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white transition hover:bg-[#3D8212] disabled:opacity-70 sm:inline-flex"
+      className="mt-2.5 hidden w-fit cursor-pointer items-center gap-1.5 rounded-md border-0 bg-[var(--brand)] px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[var(--theme-secondary)] transition hover:bg-[var(--brand-hover)] disabled:opacity-70 sm:inline-flex"
     >
       Ready to ship
       <Zap className="h-3.5 w-3.5 fill-white" />

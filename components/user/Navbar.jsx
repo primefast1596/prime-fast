@@ -32,20 +32,20 @@ function CategoryTile({ category, active, onActivate }) {
       href={`/categories/${category.slug}`}
       onMouseEnter={onActivate}
       onFocus={onActivate}
-      className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition ${
+      className={`flex items-center gap-2.5 rounded-xl border px-3 py-3 transition ${
         active
-          ? 'border-[var(--brand-gold)]/45 bg-[var(--brand-gold)]/[0.08] shadow-[0_0_0_1px_rgba(77,158,24,0.12)]'
+          ? 'border-[var(--brand-gold)]/45 bg-[var(--brand-gold)]/[0.08] shadow-[0_0_0_1px_color-mix(in_srgb,var(--theme-primary)_18%,transparent)]'
           : 'border-black/[0.08] bg-white hover:border-black/[0.14] hover:bg-[#FAFAFA]'
       }`}
     >
-      <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F8FAFC] ring-1 ring-black/[0.05]">
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F8FAFC] ring-1 ring-black/[0.05]">
         {category.image ? (
           <RemoteImg src={category.image} alt="" className="h-full w-full object-cover" />
         ) : (
           <LayoutGrid className="h-3.5 w-3.5 text-[var(--brand-gold)]" aria-hidden />
         )}
       </span>
-      <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-neutral-900">
+      <span className="min-w-0 flex-1 truncate text-lg font-semibold text-neutral-900">
         {category.name}
       </span>
       <ChevronRight
@@ -59,22 +59,20 @@ function CategoryTile({ category, active, onActivate }) {
 function BrandLockup({ priority = false }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-white">
-        <Image
-          src={BRAND.mark.icon}
-          alt=""
-          width={80}
-          height={80}
-          sizes="40px"
-          priority={priority}
-          aria-hidden
-          className="h-full w-full object-contain p-0.5"
-        />
-      </span>
+      <Image
+        src={BRAND.mark.icon}
+        alt=""
+        width={512}
+        height={512}
+        priority={priority}
+        unoptimized
+        aria-hidden
+        className="h-12 w-12 shrink-0 object-contain"
+      />
       <span className="flex min-w-0 flex-col justify-center leading-none">
         <span className="text-[15px] font-extrabold italic tracking-tight sm:text-base">
           <span className="text-[#18181B]">PRIME</span>{' '}
-          <span className="text-[#4D9E18]">FAST</span>
+          <span className="text-[var(--theme-primary)]">FAST</span>
         </span>
         <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#52525B]">
           EV • SMART • CLEAN
@@ -177,17 +175,16 @@ export default function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-40 bg-white"
-      style={{ '--brand-gold': BRAND.accent, '--brand': BRAND.accent }}
+      className="sticky top-0 z-40 bg-[var(--theme-secondary)]"
     >
-      <div className="bg-[#111827] px-4 py-2 text-center sm:px-6 lg:px-8">
-        <p className="text-[11px] font-medium tracking-wide text-white/90 sm:text-xs">
+      <div className="bg-[var(--theme-primary)] px-4 py-2.5 text-center sm:px-6 sm:py-3 lg:px-8">
+        <p className="text-sm font-semibold tracking-wide text-[var(--theme-secondary)] sm:text-base">
           Fast Dispatch Across India • Genuine EV Batteries &amp; Chargers
         </p>
       </div>
 
       {/* Main bar */}
-      <div className="border-b border-black/[0.06] bg-white">
+      <div className="border-b border-black/[0.06] bg-[var(--theme-secondary)]">
         <div className="mx-auto flex h-[70px] max-w-[1400px] items-center gap-3 px-4 sm:h-[76px] sm:px-6 lg:px-8">
           <button
             type="button"
@@ -234,7 +231,7 @@ export default function Navbar() {
             >
               <Heart className="h-[18px] w-[18px]" />
               {wishlistIds.length > 0 ? (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--brand)] px-1 text-[10px] font-bold leading-none text-white">
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--brand)] px-1 text-[10px] font-bold leading-none text-[var(--theme-secondary)]">
                   {wishlistIds.length}
                 </span>
               ) : null}
@@ -290,7 +287,7 @@ export default function Navbar() {
                 className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-neutral-800 transition hover:bg-[#F8FAFC]"
               >
                 <ShoppingBag className="h-[18px] w-[18px]" />
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--brand)] px-1 text-[10px] font-bold leading-none text-white">
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--brand)] px-1 text-[10px] font-bold leading-none text-[var(--theme-secondary)]">
                   {cartCount}
                 </span>
               </button>
@@ -373,7 +370,7 @@ export default function Navbar() {
                   <div className="mb-3 flex items-center justify-end">
                     <Link
                       href="/categories"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium text-neutral-800 transition hover:border-[var(--brand-gold)]/40 hover:bg-[var(--brand-gold)]/[0.06] hover:text-black"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white px-3 py-2 text-base font-semibold text-neutral-800 transition hover:border-[var(--brand-gold)]/40 hover:bg-[var(--brand-gold)]/[0.06] hover:text-black"
                     >
                       <LayoutGrid className="h-3.5 w-3.5 text-[var(--brand-gold)]" aria-hidden />
                       Browse all
@@ -381,7 +378,7 @@ export default function Navbar() {
                   </div>
 
                   {categories.length ? (
-                    <div className="grid max-h-[min(18rem,42vh)] grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3 xl:grid-cols-5">
+                    <div className="grid max-h-[min(24rem,52vh)] grid-cols-2 gap-2 overflow-y-auto sm:grid-cols-3 xl:grid-cols-5">
                       {categories.map((category) => (
                         <CategoryTile
                           key={category.id}
@@ -400,16 +397,16 @@ export default function Navbar() {
                   <div className="bg-[#FAFBFC] p-4 sm:p-5">
                     <div className="mb-3 flex items-end justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--brand-gold)]">
+                        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--brand-gold)]">
                           Subcategories
                         </p>
-                        <p className="mt-0.5 truncate text-base font-semibold text-neutral-950">
+                        <p className="mt-1 truncate text-xl font-bold text-neutral-950">
                           {previewCategory.name}
                         </p>
                       </div>
                       <Link
                         href={`/categories/${previewCategory.slug}`}
-                        className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-neutral-700 transition hover:text-black"
+                        className="inline-flex shrink-0 items-center gap-1 text-base font-semibold text-neutral-700 transition hover:text-black"
                       >
                         View all
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -419,9 +416,9 @@ export default function Navbar() {
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
                       <Link
                         href={`/categories/${previewCategory.slug}`}
-                        className="flex items-center gap-2.5 rounded-xl border border-[var(--brand-gold)]/35 bg-[var(--brand-gold)]/[0.07] px-3 py-2.5 transition hover:border-[var(--brand-gold)]/55"
+                        className="flex items-center gap-2.5 rounded-xl border border-[var(--brand-gold)]/35 bg-[var(--brand-gold)]/[0.07] px-3 py-3 transition hover:border-[var(--brand-gold)]/55"
                       >
-                        <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.05]">
+                        <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-black/[0.05]">
                           {previewCategory.image ? (
                             <RemoteImg
                               src={previewCategory.image}
@@ -432,7 +429,7 @@ export default function Navbar() {
                             <LayoutGrid className="h-3.5 w-3.5 text-[var(--brand-gold)]" aria-hidden />
                           )}
                         </span>
-                        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-neutral-900">
+                        <span className="min-w-0 flex-1 truncate text-lg font-semibold text-neutral-900">
                           Shop all {previewCategory.name}
                         </span>
                         <ChevronRight className="h-4 w-4 shrink-0 text-[var(--brand-gold)]" aria-hidden />
@@ -442,16 +439,16 @@ export default function Navbar() {
                         <Link
                           key={product.id}
                           href={`/products/${product.slug || product.id}`}
-                          className="flex items-center gap-2.5 rounded-xl border border-black/[0.08] bg-white px-3 py-2.5 transition hover:border-black/[0.14]"
+                          className="flex items-center gap-2.5 rounded-xl border border-black/[0.08] bg-white px-3 py-3 transition hover:border-black/[0.14]"
                         >
-                          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F8FAFC] ring-1 ring-black/[0.05]">
+                          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#F8FAFC] ring-1 ring-black/[0.05]">
                             {product.image ? (
                               <RemoteImg src={product.image} alt="" className="h-full w-full object-cover" />
                             ) : (
                               <LayoutGrid className="h-3.5 w-3.5 text-neutral-400" aria-hidden />
                             )}
                           </span>
-                          <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-neutral-900">
+                          <span className="min-w-0 flex-1 truncate text-lg font-semibold text-neutral-900">
                             {product.name}
                           </span>
                           <ChevronRight className="h-4 w-4 shrink-0 text-neutral-300" aria-hidden />

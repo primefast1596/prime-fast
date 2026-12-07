@@ -83,8 +83,8 @@ export default function CategoryShowcase({ categories = [] }) {
       <div className="mb-5 flex items-end justify-between gap-4 md:pl-10">
         <div>
           <div className="flex items-center  gap-3">
-            <span className="h-px w-8 bg-neutral-900" />
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-900">Collections</p>
+            <span className="h-px w-8 bg-[var(--theme-primary)]" />
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--theme-primary)]">Collections</p>
           </div>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-neutral-950 md:text-[2rem]">Shop by Category</h2>
           <p className="mt-1 text-sm text-neutral-500">Batteries, chargers, motors, and scooter-ready EV spares.</p>
@@ -94,7 +94,7 @@ export default function CategoryShowcase({ categories = [] }) {
             type="button"
             aria-label="Previous categories"
             onClick={() => nudge(-1)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition hover:border-neutral-900 hover:bg-neutral-900 hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-primary)]/30 bg-white text-[var(--theme-primary)] shadow-sm transition hover:border-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-[var(--theme-secondary)]"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -102,7 +102,7 @@ export default function CategoryShowcase({ categories = [] }) {
             type="button"
             aria-label="Next categories"
             onClick={() => nudge(1)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition hover:border-neutral-900 hover:bg-neutral-900 hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-primary)]/30 bg-white text-[var(--theme-primary)] shadow-sm transition hover:border-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-[var(--theme-secondary)]"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

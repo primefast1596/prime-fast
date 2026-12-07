@@ -29,7 +29,7 @@ function SpecBadges({ specs }) {
       {chips.slice(0, 3).map((chip) => (
         <span
           key={chip}
-          className="rounded bg-[#DCFCE7] px-1.5 py-0.5 text-[10px] font-medium text-[#166534]"
+          className="rounded bg-[var(--brand-tint)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--theme-primary)]"
         >
           {chip}
         </span>
@@ -56,7 +56,7 @@ export default function ProductCard({ product }) {
           />
         </Link>
         {discount > 0 ? (
-          <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-[#DCFCE7] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#166534] sm:left-3 sm:top-3 sm:px-2.5 sm:text-[10px] sm:tracking-[0.14em]">
+          <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-[var(--brand-tint)] px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[var(--theme-primary)] sm:left-3 sm:top-3 sm:px-2.5 sm:text-[10px] sm:tracking-[0.14em]">
             {discount}% off
           </span>
         ) : null}
@@ -73,7 +73,7 @@ export default function ProductCard({ product }) {
           </h3>
           <SpecBadges specs={product.specs} />
           <p className="mt-1.5 flex items-baseline gap-2 sm:mt-2">
-            <span className="text-[13px] font-semibold text-[#4D9E18] sm:text-sm">{money(product.price)}</span>
+            <span className="text-[13px] font-semibold text-[var(--theme-primary)] sm:text-sm">{money(product.price)}</span>
             {hasDiscount ? (
               <span className="text-[11px] text-[#52525B] line-through sm:text-xs">{money(product.originalPrice)}</span>
             ) : null}

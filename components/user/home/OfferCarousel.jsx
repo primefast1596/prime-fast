@@ -6,9 +6,9 @@ function TickerHalf({ hidden }) {
       {Array.from({ length: 6 }, (_, index) => (
         <span
           key={index}
-          className="flex items-center text-[11px] font-medium uppercase tracking-[0.22em] text-white"
+          className="flex items-center text-sm font-semibold uppercase tracking-[0.14em] text-[var(--theme-secondary)] sm:text-[15px]"
         >
-          <span className="mx-6 text-[13px] tracking-normal text-white/90" aria-hidden>
+          <span className="mx-5 text-base font-medium tracking-normal text-[var(--theme-secondary)]/75" aria-hidden>
             —
           </span>
           {PHRASE}
@@ -20,8 +20,8 @@ function TickerHalf({ hidden }) {
 
 export default function OfferCarousel() {
   return (
-    <section className="overflow-hidden bg-black" aria-label="Store offers">
-      <div className="flex w-max animate-offer-marquee py-2.5 hover:[animation-play-state:paused] motion-reduce:animate-none">
+    <section className="overflow-hidden border-b border-black/10 bg-[var(--theme-primary)]" aria-label="Store offers">
+      <div className="flex w-max animate-offer-marquee py-3 hover:[animation-play-state:paused] motion-reduce:animate-none sm:py-3.5">
         <TickerHalf />
         <TickerHalf hidden />
       </div>

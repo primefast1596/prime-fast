@@ -1,6 +1,7 @@
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
 import { getSiteUrl, HOME_DESCRIPTION, HOME_TITLE, isPreviewDeployment } from "@/lib/site";
+import { getStoreProfile } from "@/lib/storeProfile";
 import TrackingProvider from "@/components/seo/TrackingProvider";
 
 export const metadata = {
@@ -67,9 +68,17 @@ export const viewport = {
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const profile = await getStoreProfile();
+
   return (
-    <html lang="en-IN">
+    <html
+      lang="en-IN"
+      style={{
+        "--theme-primary": profile.themePrimary,
+        "--theme-secondary": profile.themeSecondary,
+      }}
+    >
       <body>
         <TrackingProvider />
         {children}

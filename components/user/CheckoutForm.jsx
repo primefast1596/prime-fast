@@ -5,7 +5,7 @@ import Input from '../ui/Input';
 import { addressKey, addressesFromUser, draftFromEntry, emptyShipping } from '@/lib/addressBook';
 
 const fieldClass =
-  'rounded-xl border-black/10 bg-[#F8FAFC] focus:border-[var(--brand-gold,#4D9E18)] focus:ring-[var(--brand-gold,#4D9E18)]/20';
+  'rounded-xl border-black/10 bg-[#F8FAFC] focus:border-[var(--brand-gold)] focus:ring-[var(--brand-gold)]/20';
 
 function sameDraft(draft, entry) {
   return addressKey({ line1: draft?.address, city: draft?.city, pincode: draft?.pincode }) === addressKey(entry);
@@ -72,7 +72,7 @@ export default function CheckoutForm({ user, value, onChange, usingNew, onUseSav
                 </span>
                 <span className="min-w-0">
                   <span className="flex items-center gap-1.5 text-sm font-medium text-neutral-950">
-                    <MapPin className="h-3.5 w-3.5 text-[var(--brand-gold,#4D9E18)]" strokeWidth={1.6} />
+                    <MapPin className="h-3.5 w-3.5 text-[var(--brand-gold)]" strokeWidth={1.6} />
                     {entry.name || 'Saved address'}
                   </span>
                   <span className="mt-1 block text-xs leading-relaxed text-neutral-500">

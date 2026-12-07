@@ -1,6 +1,6 @@
 export default function Button({ children, variant = 'primary', size = 'md', className = '', ...props }) {
   const styles = {
-    primary: 'bg-[#4D9E18] text-white hover:bg-[#3D8212]',
+    primary: 'bg-[var(--theme-primary)] text-[var(--theme-secondary)] hover:bg-[var(--brand-hover)]',
     outline: 'border border-[#E4E4E7] bg-white text-[#18181B] hover:bg-[#F8FAFC]',
     danger: 'bg-red-600 text-white hover:bg-red-700',
     ghost: 'text-[#52525B] hover:bg-[#F8FAFC] hover:text-[#18181B]',

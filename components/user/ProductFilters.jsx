@@ -106,7 +106,7 @@ function FilterPanel({ pathname, filters, facets, showCategories, onNavigate }) 
                   className="flex items-center justify-between gap-3 rounded-lg py-1.5 text-sm text-neutral-800 hover:text-neutral-950"
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
-                    <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${on ? 'border-[#4D9E18] bg-[#4D9E18] text-white' : 'border-neutral-300 bg-white'}`}>
+                    <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${on ? 'border-[var(--theme-primary)] bg-[var(--theme-primary)] text-[var(--theme-secondary)]' : 'border-neutral-300 bg-white'}`}>
                       {on ? <Check className="h-3 w-3" strokeWidth={3} /> : null}
                     </span>
                     <span className="truncate">{category.name}</span>
@@ -135,8 +135,8 @@ function FilterPanel({ pathname, filters, facets, showCategories, onNavigate }) 
                   className="flex items-center justify-between gap-3 rounded-lg py-1.5 text-sm text-neutral-800 hover:text-neutral-950"
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className={`flex h-4 w-4 items-center justify-center rounded-full border ${on ? 'border-[#4D9E18]' : 'border-neutral-300'}`}>
-                      {on ? <span className="h-2 w-2 rounded-full bg-[#4D9E18]" /> : null}
+                    <span className={`flex h-4 w-4 items-center justify-center rounded-full border ${on ? 'border-[var(--theme-primary)]' : 'border-neutral-300'}`}>
+                      {on ? <span className="h-2 w-2 rounded-full bg-[var(--theme-primary)]" /> : null}
                     </span>
                     {range.label}
                   </span>
@@ -163,7 +163,7 @@ function FilterPanel({ pathname, filters, facets, showCategories, onNavigate }) 
               onChange={(event) => setMaxDraft(event.target.value.replace(/[^\d]/g, ''))}
               className="w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm text-neutral-900 outline-none focus:border-neutral-950"
             />
-            <button type="submit" className="shrink-0 rounded-lg bg-[#4D9E18] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#3D8212]">
+            <button type="submit" className="shrink-0 rounded-lg bg-[var(--theme-primary)] px-3 py-2 text-xs font-semibold text-[var(--theme-secondary)] transition hover:bg-[var(--brand-hover)]">
               Go
             </button>
           </form>
@@ -192,7 +192,7 @@ function FilterPanel({ pathname, filters, facets, showCategories, onNavigate }) 
                       onClick={onNavigate}
                       aria-pressed={on}
                       className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
-                        on ? 'border-[#4D9E18] bg-[#4D9E18] text-white' : 'border-black/10 bg-white text-neutral-700 hover:border-[#4D9E18]/50'
+                        on ? 'border-[var(--theme-primary)] bg-[var(--theme-primary)] text-[var(--theme-secondary)]' : 'border-black/10 bg-white text-neutral-700 hover:border-[var(--theme-primary)]/50'
                       }`}
                     >
                       {option.value}
@@ -216,11 +216,11 @@ function FilterPanel({ pathname, filters, facets, showCategories, onNavigate }) 
                       <span className="flex min-w-0 items-center gap-2.5">
                         {isColor ? (
                           <span
-                            className={`h-4 w-4 shrink-0 rounded-full border ${on ? 'ring-2 ring-[#4D9E18] ring-offset-2' : 'border-black/10'}`}
+                            className={`h-4 w-4 shrink-0 rounded-full border ${on ? 'ring-2 ring-[var(--theme-primary)] ring-offset-2' : 'border-black/10'}`}
                             style={{ backgroundColor: hex || '#e7e0d8' }}
                           />
                         ) : (
-                          <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${on ? 'border-[#4D9E18] bg-[#4D9E18] text-white' : 'border-neutral-300 bg-white'}`}>
+                          <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${on ? 'border-[var(--theme-primary)] bg-[var(--theme-primary)] text-[var(--theme-secondary)]' : 'border-neutral-300 bg-white'}`}>
                             {on ? <Check className="h-3 w-3" strokeWidth={3} /> : null}
                           </span>
                         )}
@@ -257,7 +257,7 @@ function FilterPanel({ pathname, filters, facets, showCategories, onNavigate }) 
                 className="flex items-center justify-between gap-3 rounded-lg py-1.5 text-sm text-neutral-800 hover:text-neutral-950"
               >
                 <span className="flex items-center gap-2.5">
-                  <span className={`flex h-4 w-4 items-center justify-center rounded border ${filters.inStock ? 'border-[#4D9E18] bg-[#4D9E18] text-white' : 'border-neutral-300 bg-white'}`}>
+                  <span className={`flex h-4 w-4 items-center justify-center rounded border ${filters.inStock ? 'border-[var(--theme-primary)] bg-[var(--theme-primary)] text-[var(--theme-secondary)]' : 'border-neutral-300 bg-white'}`}>
                     {filters.inStock ? <Check className="h-3 w-3" strokeWidth={3} /> : null}
                   </span>
                   In stock
@@ -273,7 +273,7 @@ function FilterPanel({ pathname, filters, facets, showCategories, onNavigate }) 
                 className="flex items-center justify-between gap-3 rounded-lg py-1.5 text-sm text-neutral-800 hover:text-neutral-950"
               >
                 <span className="flex items-center gap-2.5">
-                  <span className={`flex h-4 w-4 items-center justify-center rounded border ${filters.onSale ? 'border-[#4D9E18] bg-[#4D9E18] text-white' : 'border-neutral-300 bg-white'}`}>
+                  <span className={`flex h-4 w-4 items-center justify-center rounded border ${filters.onSale ? 'border-[var(--theme-primary)] bg-[var(--theme-primary)] text-[var(--theme-secondary)]' : 'border-neutral-300 bg-white'}`}>
                     {filters.onSale ? <Check className="h-3 w-3" strokeWidth={3} /> : null}
                   </span>
                   On sale
@@ -370,7 +370,7 @@ export default function ProductFilters({ pathname, filters, facets, total, showC
               <SlidersHorizontal className="h-4 w-4" />
               Filter
               {active > 0 ? (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#4D9E18] px-1.5 text-[10px] font-semibold text-white">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--theme-primary)] px-1.5 text-[10px] font-semibold text-[var(--theme-secondary)]">
                   {active}
                 </span>
               ) : null}
@@ -451,7 +451,7 @@ export default function ProductFilters({ pathname, filters, facets, total, showC
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="w-full rounded-full bg-[#4D9E18] py-3 text-sm font-semibold text-white transition hover:bg-[#3D8212]"
+              className="w-full rounded-full bg-[var(--theme-primary)] py-3 text-sm font-semibold text-[var(--theme-secondary)] transition hover:bg-[var(--brand-hover)]"
             >
               Show {total} {total === 1 ? 'piece' : 'pieces'}
             </button>
